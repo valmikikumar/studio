@@ -30,13 +30,13 @@ function MegaMenu() {
 
   const navCategories: Category[] = [
     templateCategory,
-    ...categories.filter(c => c.id !== 'wedding'),
+    ...categories.filter(c => !['wedding', 'personal'].includes(c.id)),
   ];
 
   return (
     <NavigationMenu>
       <NavigationMenuList>
-        {navCategories.filter(c => c.id !== 'personal').map((category) => (
+        {navCategories.map((category) => (
           <NavigationMenuItem key={category.id}>
             <NavigationMenuTrigger>{category.name}</NavigationMenuTrigger>
             <NavigationMenuContent>
@@ -44,7 +44,7 @@ function MegaMenu() {
                 {category.children?.map((childCategory) => (
                   <div key={childCategory.id} className="flex flex-col">
                     <h3 className="mb-2 font-semibold text-foreground">
-                      <Link href={`/templates/${childCategory.name.toLowerCase().replace(/ /g, '-')}`} passHref asChild>
+                      <Link href={`/templates/${childCategory.name.toLowerCase().replace(/ /g, '-')}`} passHref legacyBehavior>
                         <NavigationMenuLink>
                             {childCategory.name}
                         </NavigationMenuLink>
@@ -62,12 +62,12 @@ function MegaMenu() {
           </NavigationMenuItem>
         ))}
          <NavigationMenuItem>
-            <Link href="/templates/personal" passHref asChild>
-              <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                Personal
-              </NavigationMenuLink>
-            </Link>
-          </NavigationMenuItem>
+          <Link href="/templates/personal" legacyBehavior passHref>
+            <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+              Personal
+            </NavigationMenuLink>
+          </Link>
+        </NavigationMenuItem>
       </NavigationMenuList>
     </NavigationMenu>
   );
