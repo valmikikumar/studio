@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -30,7 +31,7 @@ function MegaMenu() {
 
   const navCategories: Category[] = [
     templateCategory,
-    ...categories.filter(c => !['wedding', 'personal'].includes(c.id)),
+    ...categories.filter(c => !['personal'].includes(c.id)),
   ];
 
   return (
@@ -62,11 +63,11 @@ function MegaMenu() {
           </NavigationMenuItem>
         ))}
          <NavigationMenuItem>
-          <Link href="/templates/personal" legacyBehavior passHref>
-            <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-              Personal
-            </NavigationMenuLink>
-          </Link>
+            <Link href="/templates/personal" legacyBehavior passHref>
+              <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                Personal
+              </NavigationMenuLink>
+            </Link>
         </NavigationMenuItem>
       </NavigationMenuList>
     </NavigationMenu>
