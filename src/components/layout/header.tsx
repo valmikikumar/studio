@@ -36,7 +36,7 @@ function MegaMenu() {
   return (
     <NavigationMenu>
       <NavigationMenuList>
-        {navCategories.filter(c => c.id !== 'personal').map((category) => (
+        {navCategories.filter(c => c.id !== 'personal' && c.id !== 'wedding').map((category) => (
           <NavigationMenuItem key={category.id}>
             <NavigationMenuTrigger>{category.name}</NavigationMenuTrigger>
             <NavigationMenuContent>
@@ -62,7 +62,7 @@ function MegaMenu() {
           </NavigationMenuItem>
         ))}
          <NavigationMenuItem>
-            <Link href="/templates" legacyBehavior passHref>
+            <Link href="/templates/personal" legacyBehavior passHref>
               <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                 Personal
               </NavigationMenuLink>
