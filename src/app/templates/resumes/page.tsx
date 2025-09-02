@@ -4,6 +4,12 @@ import TemplateGrid from '@/components/template-grid';
 import { categories, templates } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 export const metadata: Metadata = {
   title: 'Free Resume Templates for Google Docs - Professional & Editable',
@@ -78,38 +84,38 @@ export default function CategoryPage() {
         <div className="mt-16">
             <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
             <div className="max-w-4xl mx-auto">
-                <div className="space-y-4">
-                    <div>
-                        <h4 className="font-bold text-lg mb-2">How do I use your free resume templates?</h4>
-                        <p className="text-muted-foreground">
-                            It's incredibly simple. Just browse the collection, click on the resume design you like, and when it opens in Google Docs, go to "File" > "Make a copy." This will save the template directly to your personal Google Drive, where you can begin editing it immediately.
-                        </p>
-                    </div>
-                    <div>
-                        <h4 className="font-bold text-lg mb-2">Are your resume templates really free?</h4>
-                        <p className="text-muted-foreground">
-                            Yes, absolutely. All of the resume templates available on our site are completely free to use. Our goal is to provide accessible, high-quality tools to help everyone in their job search, without any hidden costs.
-                        </p>
-                    </div>
-                    <div>
-                        <h4 className="font-bold text-lg mb-2">Are these templates ATS-friendly?</h4>
-                        <p className="text-muted-foreground">
-                            Many of our templates are specifically designed to be Applicant Tracking System (ATS) friendly. We use clean layouts, standard fonts, and clear hierarchies that parsing software can easily read. Look for templates described as "ATS-friendly" or "ATS-compatible" to maximize your chances of getting past the initial screening.
-                        </p>
-                    </div>
-                    <div>
-                        <h4 className="font-bold text-lg mb-2">Can I customize the colors and fonts in the templates?</h4>
-                        <p className="text-muted-foreground">
-                            Of course. Full customization is one of the key benefits of using Google Docs. You can change the colors, fonts, spacing, and section order to perfectly match your personal style and the requirements of the job you're applying for.
-                        </p>
-                    </div>
-                     <div>
-                        <h4 className="font-bold text-lg mb-2">What is the best format to save my resume in?</h4>
-                        <p className="text-muted-foreground">
-                           The industry standard format for submitting a resume is PDF. Once you have finished editing your template in Google Docs, you should always download it as a PDF ("File" > "Download" > "PDF Document"). This preserves your formatting perfectly and ensures that anyone can open and view your resume exactly as you intended, on any device.
-                        </p>
-                    </div>
-                </div>
+              <Accordion type="single" collapsible className="w-full">
+                <AccordionItem value="item-1">
+                  <AccordionTrigger className="text-lg font-bold">How do I use your free resume templates?</AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground">
+                    It's incredibly simple. Just browse the collection, click on the resume design you like, and when it opens in Google Docs, go to "File" > "Make a copy." This will save the template directly to your personal Google Drive, where you can begin editing it immediately.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="item-2">
+                  <AccordionTrigger className="text-lg font-bold">Are your resume templates really free?</AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground">
+                    Yes, absolutely. All of the resume templates available on our site are completely free to use. Our goal is to provide accessible, high-quality tools to help everyone in their job search, without any hidden costs.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="item-3">
+                  <AccordionTrigger className="text-lg font-bold">Are these templates ATS-friendly?</AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground">
+                    Many of our templates are specifically designed to be Applicant Tracking System (ATS) friendly. We use clean layouts, standard fonts, and clear hierarchies that parsing software can easily read. Look for templates described as "ATS-friendly" or "ATS-compatible" to maximize your chances of getting past the initial screening.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="item-4">
+                  <AccordionTrigger className="text-lg font-bold">Can I customize the colors and fonts in the templates?</AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground">
+                    Of course. Full customization is one of the key benefits of using Google Docs. You can change the colors, fonts, spacing, and section order to perfectly match your personal style and the requirements of the job you're applying for.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="item-5">
+                  <AccordionTrigger className="text-lg font-bold">What is the best format to save my resume in?</AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground">
+                     The industry standard format for submitting a resume is PDF. Once you have finished editing your template in Google Docs, you should always download it as a PDF ("File" > "Download" > "PDF Document"). This preserves your formatting perfectly and ensures that anyone can open and view your resume exactly as you intended, on any device.
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
             </div>
         </div>
       </section>
