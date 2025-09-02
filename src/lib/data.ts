@@ -121,7 +121,7 @@ const rawCategories: Omit<Category, 'count'>[] = [
             { id: 'wedding-checklists', name: 'Checklists' },
             { id: 'wedding-guest-lists', name: 'Guest Lists' },
             { id: 'wedding-invitations', name: 'Invitations' },
-            { id: 'wedding-menus', name: 'Menus' },
+            { id: 'wedding-menus', name: 'Wedding Menus' },
             { id: 'wedding-rsvps', name: 'RSVP’s' },
             { id: 'wedding-save-the-dates', name: 'Save the Dates' },
             { id: 'wedding-seating-charts', name: 'Seating Charts' },
