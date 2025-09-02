@@ -1,80 +1,5 @@
 import type { Template, Category } from './types';
 
-export const rawCategories: Omit<Category, 'count'>[] = [
-    { id: '1', name: 'Agendas' },
-    { id: '2', name: 'Blank' },
-    { id: '3', name: 'Brochures' },
-    { id: '4', name: 'Business Cards' },
-    { id: '5', name: 'Calendars' },
-    { id: '6', 'name': 'Cards' },
-    { id: '7', name: 'Certificates' },
-    { id: '8', name: 'Checklists' },
-    { id: '9', name: 'Contracts' },
-    { id: '10', name: 'Envelopes' },
-    { id: '11', name: 'Flyers' },
-    { id: '12', name: 'Forms' },
-    { id: '13', name: 'Infographics' },
-    { id: '14', name: 'Inventories' },
-    { id: '15', name: 'Invoices' },
-    { id: '16', name: 'Labels' },
-    { id: '17', name: 'Letters' },
-    { id: '18', name: 'Lesson Plans' },
-    { id: '19', name: 'Logs' },
-    { id: '20', name: 'Magazines' },
-    { id: '21', name: 'Meeting Agendas' },
-    { id: '22', name: 'Menus' },
-    { id: '23', name: 'Mind Maps' },
-    { id: '24', name: 'Newsletters' },
-    { id: '25', name: 'Notes' },
-    { id: '26', name: 'Planners' },
-    { id: '27', name: 'Presentations' },
-    { id: '28', name: 'Proposals' },
-    { id: '29', name: 'Receipts' },
-    { id: '30', name: 'Reports' },
-    { id: '31', name: 'Resumes' },
-    { id: '32', name: 'Schedules' },
-    { id: '33', name: 'Statements' },
-    { id: '34', name: 'Stationery' },
-    { id: '35', name: 'To-do Lists' },
-    { id: '36', name: 'Trackers' },
-    { id: '37', name: 'Bucket Lists'},
-    { id: '38', name: 'Budgets'},
-    { id: '39', name: 'Business Plans'},
-    { id: '40', name: 'CVs'},
-    { id: '41', name: 'Class Schedules'},
-    { id: '42', name: 'Cover Letters'},
-    { id: '43', name: 'Excuse Letters'},
-    { id: '44', name: 'Family Trees'},
-    { id: '45', name: 'Funeral Programs'},
-    { id: '46', name: 'Grocery Lists'},
-    { id: '47', name: 'Invitations'},
-    { id: '48', name: 'Itineraries'},
-    { id: '49', name: 'Letterheads'},
-    { id: '50', name: 'Lined Papers'},
-    { id: '51', name: 'Newspapers'},
-    { id: '52', name: 'Packing Lists'},
-    { id: '53', name: 'Packing Slips'},
-    { id: '54', name: 'Postcards'},
-    { id: '55', name: 'Price Lists'},
-    { id: '56', name: 'Quizzes'},
-    { id: '57', name: 'Recipes'},
-    { id: '58', name: 'Resignation Letters'},
-    { id: '59', name: 'School Announcements'},
-    { id: '60', name: 'Slides'},
-    { id: '61', name: 'Super Bowl Squares'},
-    { id: '62', name: 'Surveys'},
-    { id: '63', name: 'Wedding Bridal Shower Invitations'},
-    { id: '64', name: 'Wedding Ceremony Scripts'},
-    { id: '65', name: 'Wedding Checklists'},
-    { id: '66', name: 'Wedding Guest Lists'},
-    { id: '67', name: 'Wedding Invitations'},
-    { id: '68', name: 'Wedding Menus'},
-    { id: '69', name: 'Wedding RSVPs'},
-    { id: '70', name: 'Wedding Save the Dates'},
-    { id: '71', name: 'Wedding Seating Charts'},
-    { id: '72', name: 'Wedding Timelines'},
-];
-
 export const templates: Template[] = [
   {
     id: '1',
@@ -213,7 +138,7 @@ export const templates: Template[] = [
     coverUrl: 'https://picsum.photos/300/400?random=14',
     tags: ['pitch deck', 'startup', 'business'],
     price: 15,
-    category: 'Presentations',
+    category: 'Slides',
     type: 'Slides',
   },
   {
@@ -236,20 +161,17 @@ export const templates: Template[] = [
     category: 'Invoices',
     type: 'Sheets',
   },
-  // Adding more templates to better populate categories
   { id: '17', title: 'Tri-Fold Brochure', description: 'A tri-fold brochure for marketing.', coverUrl: 'https://picsum.photos/300/400?random=17', tags: ['brochure', 'marketing'], price: 0, category: 'Brochures', type: 'Docs' },
   { id: '18', title: 'Corporate Brochure', description: 'A corporate brochure for business.', coverUrl: 'https://picsum.photos/300/400?random=18', tags: ['brochure', 'corporate'], price: 10, category: 'Brochures', type: 'Docs' },
   { id: '19', title: 'Modern Business Card', description: 'A modern business card design.', coverUrl: 'https://picsum.photos/300/400?random=19', tags: ['business card', 'modern'], price: 0, category: 'Business Cards', type: 'Docs' },
   { id: '20', title: 'Minimalist Business Card', description: 'A minimalist business card design.', coverUrl: 'https://picsum.photos/300/400?random=20', tags: ['business card', 'minimalist'], price: 5, category: 'Business Cards', type: 'Docs' },
   { id: '21', title: '2024 Yearly Calendar', description: 'A calendar for the year 2024.', coverUrl: 'https://picsum.photos/300/400?random=21', tags: ['calendar', '2024'], price: 0, category: 'Calendars', type: 'Docs' },
   { id: '22', title: 'Monthly Calendar', description: 'A printable monthly calendar.', coverUrl: 'https://picsum.photos/300/400?random=22', tags: ['calendar', 'monthly'], price: 0, category: 'Calendars', type: 'Sheets' },
-  { id: '23', title: 'Thank You Card', description: 'A card to say thank you.', coverUrl: 'https://picsum.photos/300/400?random=23', tags: ['card', 'thank you'], price: 0, category: 'Cards', type: 'Docs' },
-  { id: '24', title: 'Birthday Card', description: 'A card for birthdays.', coverUrl: 'https://picsum.photos/300/400?random=24', tags: ['card', 'birthday'], price: 0, category: 'Cards', type: 'Docs' },
   { id: '25', title: 'Certificate of Achievement', description: 'A certificate for achievements.', coverUrl: 'https://picsum.photos/300/400?random=25', tags: ['certificate', 'achievement'], price: 5, category: 'Certificates', type: 'Docs' },
   { id: '26', title: 'Wedding Menu Floral', description: 'A floral wedding menu.', coverUrl: 'https://picsum.photos/300/400?random=26', tags: ['wedding', 'menu', 'floral'], price: 7, category: 'Wedding Menus', type: 'Docs' },
   { id: '27', title: 'Modern Wedding Menu', description: 'A modern wedding menu.', coverUrl: 'https://picsum.photos/300/400?random=27', tags: ['wedding', 'menu', 'modern'], price: 7, category: 'Wedding Menus', type: 'Docs' },
-  { id: '28', title: 'Team Meeting Agenda', description: 'An agenda for team meetings.', coverUrl: 'https://picsum.photos/300/400?random=28', tags: ['agenda', 'meeting', 'team'], price: 0, category: 'Agendas', type: 'Docs' },
-  { id: '29', title: 'Board Meeting Agenda', description: 'An agenda for board meetings.', coverUrl: 'https://picsum.photos/300/400?random=29', tags: ['agenda', 'meeting', 'board'], price: 5, category: 'Agendas', type: 'Docs' },
+  { id: '28', title: 'Team Meeting Agenda', description: 'An agenda for team meetings.', coverUrl: 'https://picsum.photos/300/400?random=28', tags: ['agenda', 'meeting', 'team'], price: 0, category: 'Meeting Agendas', type: 'Docs' },
+  { id: '29', title: 'Board Meeting Agenda', description: 'An agenda for board meetings.', coverUrl: 'https://picsum.photos/300/400?random=29', tags: ['agenda', 'meeting', 'board'], price: 5, category: 'Meeting Agendas', type: 'Docs' },
   { id: '30', title: 'Project Proposal', description: 'A proposal for a new project.', coverUrl: 'https://picsum.photos/300/400?random=30', tags: ['proposal', 'project', 'business'], price: 10, category: 'Proposals', type: 'Docs' },
 
 ];
@@ -259,9 +181,99 @@ const templateCounts = templates.reduce((acc, template) => {
   return acc;
 }, {} as Record<string, number>);
 
-export const categories: Category[] = rawCategories.map(category => ({
-  ...category,
-  count: templateCounts[category.name] || 0,
-})).filter(category => category.count > 0);
+const rawCategories: Omit<Category, 'count'>[] = [
+    { 
+        id: 'business',
+        name: 'Business',
+        children: [
+            { id: 'brochures', name: 'Brochures' },
+            { id: 'budgets', name: 'Budgets' },
+            { id: 'business-cards', name: 'Business Cards' },
+            { id: 'business-plans', name: 'Business Plans' },
+            { id: 'certificates', name: 'Certificates' },
+            { id: 'flyers', name: 'Flyers' },
+            { id: 'invoices', name: 'Invoices' },
+            { id: 'letterheads', name: 'Letterheads' },
+            { id: 'letters', name: 'Letters' },
+            { id: 'meeting-agendas', name: 'Meeting Agendas' },
+            { id: 'menus', name: 'Menus' },
+            { id: 'mind-maps', name: 'Mind Maps' },
+            { id: 'newsletters', name: 'Newsletters' },
+            { id: 'notes', name: 'Notes' },
+            { id: 'packing-slips', name: 'Packing Slips' },
+            { id: 'price-lists', name: 'Price Lists' },
+            { id: 'proposals', name: 'Proposals' },
+            { id: 'slides', name: 'Slides' },
+            { id: 'surveys', name: 'Surveys' },
+        ]
+    },
+    {
+        id: 'education',
+        name: 'Education',
+        children: [
+            { id: 'class-schedules', name: 'Class Schedules' },
+            { id: 'family-trees', name: 'Family Trees' },
+            { id: 'lesson-plans', name: 'Lesson Plans' },
+            { id: 'lined-papers', name: 'Lined Papers' },
+            { id: 'newspapers', name: 'Newspapers' },
+            { id: 'quizzes', name: 'Quizzes' },
+            { id: 'reports', name: 'Reports' },
+            { id: 'school-announcements', name: 'School Announcements' },
+        ]
+    },
+    {
+        id: 'personal',
+        name: 'Personal',
+        children: [
+            { id: 'bucket-lists', name: 'Bucket Lists' },
+            { id: 'calendars', name: 'Calendars' },
+            { id: 'checklists', name: 'Checklists' },
+            { id: 'cover-letters', name: 'Cover Letters' },
+            { id: 'cvs', name: 'CVs' },
+            { id: 'excuse-letters', name: 'Excuse Letters' },
+            { id: 'funeral-programs', name: 'Funeral Programs' },
+            { id: 'grocery-lists', name: 'Grocery Lists' },
+            { id: 'invitations', name: 'Invitations' },
+            { id: 'itineraries', name: 'Itineraries' },
+            { id: 'packing-lists', name: 'Packing Lists' },
+            { id: 'planners', name: 'Planners' },
+            { id: 'postcards', name: 'Postcards' },
+            { id: 'recipes', name: 'Recipes' },
+            { id: 'resignation-letters', name: 'Resignation Letters' },
+            { id: 'resumes', name: 'Resumes' },
+            { id: 'super-bowl-squares', name: 'Super Bowl Squares' },
+        ]
+    },
+    {
+        id: 'wedding',
+        name: 'Wedding',
+        children: [
+            { id: 'wedding-bridal-shower-invitations', name: 'Bridal Shower Invitations' },
+            { id: 'wedding-ceremony-scripts', name: 'Ceremony Scripts' },
+            { id: 'wedding-checklists', name: 'Checklists' },
+            { id: 'wedding-guest-lists', name: 'Guest Lists' },
+            { id: 'wedding-invitations', name: 'Invitations' },
+            { id: 'wedding-menus', name: 'Menus' },
+            { id: 'wedding-rsvps', name: 'RSVP’s' },
+            { id: 'wedding-save-the-dates', name: 'Save the Dates' },
+            { id: 'wedding-seating-charts', name: 'Seating Charts' },
+            { id: 'wedding-timelines', name: 'Timelines' },
+        ]
+    }
+];
 
-    
+function setCategoryCounts(categories: Omit<Category, 'count'>[]): Category[] {
+  return categories.map(category => {
+    let count = 0;
+    if (category.children) {
+      const childrenWithCounts = setCategoryCounts(category.children);
+      count = childrenWithCounts.reduce((acc, child) => acc + child.count, 0);
+      return { ...category, count, children: childrenWithCounts };
+    } else {
+      count = templateCounts[category.name] || 0;
+      return { ...category, count };
+    }
+  }).filter(category => category.count > 0 || (category.children && category.children.length > 0));
+}
+
+export const categories: Category[] = setCategoryCounts(rawCategories);

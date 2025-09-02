@@ -1,32 +1,58 @@
 import type { Category } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 interface CategorySidebarProps {
   categories: Category[];
 }
 
+function CategoryListItem({ category }: { category: Category }) {
+  return (
+    <li>
+      <Link
+        href={`/templates/${category.name.toLowerCase().replace(/ /g, '-')}`}
+        className="flex justify-between items-center py-1 text-sm text-muted-foreground hover:text-primary group"
+      >
+        <span className="group-hover:underline">{category.name}</span>
+        <Badge variant="secondary" className="bg-gray-100 text-gray-600 group-hover:bg-primary group-hover:text-primary-foreground">
+          {category.count}
+        </Badge>
+      </Link>
+    </li>
+  );
+}
+
 export default function CategorySidebar({ categories }: CategorySidebarProps) {
   return (
     <div className="sticky top-24">
-        <h3 className="text-sm font-semibold mb-4 text-muted-foreground">ALL</h3>
-        <nav>
-            <ul className="space-y-2">
-            {categories.map((category) => (
-                <li key={category.id}>
-                <Link
-                    href={`/templates/${category.name.toLowerCase()}`}
-                    className="flex justify-between items-center py-1 text-sm text-muted-foreground hover:text-primary group"
-                >
-                    <span className="group-hover:underline">{category.name}</span>
-                    <Badge variant="secondary" className="bg-gray-100 text-gray-600 group-hover:bg-primary group-hover:text-primary-foreground">
+      <h3 className="text-sm font-semibold mb-2 text-muted-foreground">CATEGORIES</h3>
+      <Accordion type="multiple" defaultValue={categories.map(c => c.id)} className="w-full">
+        {categories.map((category) => (
+          <AccordionItem value={category.id} key={category.id}>
+            <AccordionTrigger className="py-2 text-sm font-medium hover:no-underline">
+                <div className="flex justify-between items-center w-full">
+                    <span>{category.name}</span>
+                    <Badge variant="secondary" className="bg-gray-100 text-gray-600 mr-2">
                         {category.count}
                     </Badge>
-                </Link>
-                </li>
-            ))}
-            </ul>
-        </nav>
+                </div>
+            </AccordionTrigger>
+            <AccordionContent>
+              <ul className="space-y-2 pl-4 pt-2 border-l border-gray-200 ml-2">
+                {category.children?.map((child) => (
+                  <CategoryListItem key={child.id} category={child} />
+                ))}
+              </ul>
+            </AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
     </div>
   );
 }
