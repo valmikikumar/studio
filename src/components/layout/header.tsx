@@ -44,7 +44,7 @@ function MegaMenu() {
                 {category.children?.map((childCategory) => (
                   <div key={childCategory.id} className="flex flex-col">
                     <h3 className="mb-2 font-semibold text-foreground">
-                      <Link href={`/templates/${childCategory.name.toLowerCase().replace(/ /g, '-')}`} passHref legacyBehavior>
+                      <Link href={`/templates/${childCategory.name.toLowerCase().replace(/ /g, '-')}`} passHref>
                         <NavigationMenuLink>
                             {childCategory.name}
                         </NavigationMenuLink>
@@ -62,7 +62,7 @@ function MegaMenu() {
           </NavigationMenuItem>
         ))}
          <NavigationMenuItem>
-            <Link href="/templates" legacyBehavior passHref>
+            <Link href="/templates" passHref>
               <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                 Personal
               </NavigationMenuLink>
