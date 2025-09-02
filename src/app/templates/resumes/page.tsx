@@ -13,13 +13,11 @@ export const metadata: Metadata = {
 
 export default function CategoryPage() {
   const categoryName = 'Resumes';
-  const category = categories.find(c => c.name.toLowerCase() === categoryName.toLowerCase());
+  const categoryTemplates = templates.filter(t => t.category.toLowerCase() === categoryName.toLowerCase());
 
-  if (!category) {
+  if (!categoryTemplates || categoryTemplates.length === 0) {
     notFound();
   }
-
-  const categoryTemplates = templates.filter(t => t.category.toLowerCase() === categoryName.toLowerCase());
 
   return (
     <div className="container mx-auto px-4 py-8">
