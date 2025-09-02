@@ -1,3 +1,4 @@
+
 import type { Template, Category } from './types';
 
 export const templates: Template[] = [
@@ -23,21 +24,27 @@ export const templates: Template[] = [
   { id: '20', title: 'Minimalist Business Card', description: 'A minimalist business card design.', coverUrl: 'https://picsum.photos/300/400?random=20', tags: ['business card', 'minimalist'], price: 5, category: 'Business Cards', type: 'Docs' },
   { id: '21', title: '2024 Yearly Calendar', description: 'A calendar for the year 2024.', coverUrl: 'https://picsum.photos/300/400?random=21', tags: ['calendar', '2024'], price: 0, category: 'Calendars', type: 'Docs' },
   { id: '22', title: 'Monthly Calendar', description: 'A printable monthly calendar.', coverUrl: 'https://picsum.photos/300/400?random=22', tags: ['calendar', 'monthly'], price: 0, category: 'Calendars', type: 'Sheets' },
+  { id: '23', title: 'Weekly Class Schedule', description: 'A weekly class schedule.', coverUrl: 'https://picsum.photos/300/400?random=23', tags: ['schedule', 'class', 'weekly'], price: 0, category: 'Class Schedules', type: 'Docs' },
+  { id: '24', title: 'Blank Lesson Plan', description: 'A blank lesson plan.', coverUrl: 'https://picsum.photos/300/400?random=24', tags: ['lesson', 'plan', 'education'], price: 0, category: 'Lesson Plans', type: 'Docs' },
   { id: '25', title: 'Certificate of Achievement', description: 'A certificate for achievements.', coverUrl: 'https://picsum.photos/300/400?random=25', tags: ['certificate', 'achievement'], price: 5, category: 'Certificates', type: 'Docs' },
-  { id: '26', title: 'Wedding Menu Floral', description: 'A floral wedding menu.', coverUrl: 'https://picsum.photos/300/400?random=26', tags: ['wedding', 'menu', 'floral'], price: 7, category: 'Menus', type: 'Docs' },
-  { id: '27', title: 'Modern Wedding Menu', description: 'A modern wedding menu.', coverUrl: 'https://picsum.photos/300/400?random=27', tags: ['wedding', 'menu', 'modern'], price: 7, category: 'Menus', type: 'Docs' },
+  { id: '26', title: 'Wedding Menu Floral', description: 'A floral wedding menu.', coverUrl: 'https://picsum.photos/300/400?random=26', tags: ['wedding', 'menu', 'floral'], price: 7, category: 'Wedding Menus', type: 'Docs' },
+  { id: '27', title: 'Modern Wedding Menu', description: 'A modern wedding menu.', coverUrl: 'https://picsum.photos/300/400?random=27', tags: ['wedding', 'menu', 'modern'], price: 7, category: 'Wedding Menus', type: 'Docs' },
   { id: '28', title: 'Team Meeting Agenda', description: 'An agenda for team meetings.', coverUrl: 'https://picsum.photos/300/400?random=28', tags: ['agenda', 'meeting', 'team'], price: 0, category: 'Agendas', type: 'Docs' },
   { id: '29', title: 'Board Meeting Agenda', description: 'An agenda for board meetings.', coverUrl: 'https://picsum.photos/300/400?random=29', tags: ['agenda', 'meeting', 'board'], price: 5, category: 'Agendas', type: 'Docs' },
   { id: '30', title: 'Project Proposal', description: 'A proposal for a new project.', coverUrl: 'https://picsum.photos/300/400?random=30', tags: ['proposal', 'project', 'business'], price: 10, category: 'Proposals', type: 'Docs' },
   { id: '31', title: 'Bridal Shower Invitation', description: 'An invitation for a bridal shower.', coverUrl: 'https://picsum.photos/300/400?random=31', tags: ['invitation', 'bridal', 'shower'], price: 7, category: 'Bridal Shower Invitations', type: 'Docs' },
   { id: '32', title: 'Wedding Ceremony Script', description: 'A script for a wedding ceremony.', coverUrl: 'https://picsum.photos/300/400?random=32', tags: ['wedding', 'ceremony', 'script'], price: 7, category: 'Ceremony Scripts', type: 'Docs' },
-  { id: '33', title: 'Wedding Checklist', description: 'A checklist for wedding planning.', coverUrl: 'https://picsum.photos/300/400?random=33', tags: ['wedding', 'checklist', 'planning'], price: 7, category: 'Checklists', type: 'Sheets' },
-  { id: '34', title: 'Wedding Guest List', description: 'A guest list for a wedding.', coverUrl: 'https://picsum.photos/300/400?random=34', tags: ['wedding', 'guest', 'list'], price: 7, category: 'Guest Lists', type: 'Sheets' },
-  { id: '35', title: 'Elegant Wedding Invitation', description: 'An elegant wedding invitation.', coverUrl: 'https://picsum.photos/300/400?random=35', tags: ['wedding', 'invitation', 'elegant'], price: 7, category: 'Invitations', type: 'Docs' },
-  { id: '36', title: 'Wedding RSVP Card', description: 'An RSVP card for a wedding.', coverUrl: 'https://picsum.photos/300/400?random=36', tags: ['wedding', 'rsvp', 'card'], price: 7, category: 'RSVP’s', type: 'Docs' },
+  { id: '33', title: 'Wedding Checklist', description: 'A checklist for wedding planning.', coverUrl: 'https://picsum.photos/300/400?random=33', tags: ['wedding', 'checklist', 'planning'], price: 7, category: 'Wedding Checklists', type: 'Sheets' },
+  { id: '34', title: 'Wedding Guest List', description: 'A guest list for a wedding.', coverUrl: 'https://picsum.photos/300/400?random=34', tags: ['wedding', 'guest', 'list'], price: 7, category: 'Wedding Guest Lists', type: 'Sheets' },
+  { id: '35', title: 'Elegant Wedding Invitation', description: 'An elegant wedding invitation.', coverUrl: 'https://picsum.photos/300/400?random=35', tags: ['wedding', 'invitation', 'elegant'], price: 7, category: 'Wedding Invitations', type: 'Docs' },
+  { id: '36', title: 'Wedding RSVP Card', description: 'An RSVP card for a wedding.', coverUrl: 'https://picsum.photos/300/400?random=36', tags: ['wedding', 'rsvp', 'card'], price: 7, category: 'Wedding RSVP’s', type: 'Docs' },
   { id: '37', title: 'Save the Date Card', description: 'A save the date card for a wedding.', coverUrl: 'https://picsum.photos/300/400?random=37', tags: ['wedding', 'save the date', 'card'], price: 7, category: 'Save the Dates', type: 'Docs' },
-  { id: '38', title: 'Wedding Seating Chart', description: 'A seating chart for a wedding reception.', coverUrl: 'https://picsum.photos/300/400?random=38', tags: ['wedding', 'seating', 'chart'], price: 7, category: 'Seating Charts', type: 'Docs' },
-  { id: '39', title: 'Wedding Day Timeline', description: 'A timeline for the wedding day.', coverUrl: 'https://picsum.photos/300/400?random=39', tags: ['wedding', 'timeline', 'schedule'], price: 7, category: 'Timelines', type: 'Docs' },
+  { id: '38', title: 'Wedding Seating Chart', description: 'A seating chart for a wedding reception.', coverUrl: 'https://picsum.photos/300/400?random=38', tags: ['wedding', 'seating', 'chart'], price: 7, category: 'Wedding Seating Charts', type: 'Docs' },
+  { id: '39', title: 'Wedding Day Timeline', description: 'A timeline for the wedding day.', coverUrl: 'https://picsum.photos/300/400?random=39', tags: ['wedding', 'timeline', 'schedule'], price: 7, category: 'Wedding Timelines', type: 'Docs' },
+  { id: '40', title: 'College Ruled Lined Paper', description: 'A standard lined paper template.', coverUrl: 'https://picsum.photos/300/400?random=40', tags: ['lined', 'paper', 'notes'], price: 0, category: 'Lined Papers', type: 'Docs' },
+  { id: '41', title: 'School Newspaper', description: 'A template for a school newspaper.', coverUrl: 'https://picsum.photos/300/400?random=41', tags: ['newspaper', 'school', 'publication'], price: 0, category: 'Newspapers', type: 'Docs' },
+  { id: '42', title: 'Math Quiz', description: 'A template for a math quiz.', coverUrl: 'https://picsum.photos/300/400?random=42', tags: ['quiz', 'math', 'test'], price: 0, category: 'Quizzes', type: 'Docs' },
+  { id: '43', title: 'Book Report', description: 'A template for a book report.', coverUrl: 'https://picsum.photos/300/400?random=43', tags: ['report', 'book', 'school'], price: 0, category: 'Reports', type: 'Docs' },
 ];
 
 const templateCounts = templates.reduce((acc, template) => {
@@ -46,7 +53,7 @@ const templateCounts = templates.reduce((acc, template) => {
 }, {} as Record<string, number>);
 
 const rawCategories: Omit<Category, 'count'>[] = [
-    { 
+    {
         id: 'business',
         name: 'Business',
         children: [
@@ -127,14 +134,14 @@ const rawCategories: Omit<Category, 'count'>[] = [
         children: [
             { id: 'bridal-shower-invitations', name: 'Bridal Shower Invitations' },
             { id: 'ceremony-scripts', name: 'Ceremony Scripts' },
-            { id: 'wedding-checklists', name: 'Checklists' },
-            { id: 'wedding-guest-lists', name: 'Guest Lists' },
-            { id: 'wedding-invitations', name: 'Invitations' },
-            { id: 'wedding-menus', name: 'Menus' },
-            { id: 'wedding-rsvps', name: 'RSVP’s' },
-            { id: 'wedding-save-the-dates', name: 'Save the Dates' },
-            { id: 'wedding-seating-charts', name: 'Seating Charts' },
-            { id: 'wedding-timelines', name: 'Timelines' },
+            { id: 'wedding-checklists', name: 'Wedding Checklists' },
+            { id: 'wedding-guest-lists', name: 'Wedding Guest Lists' },
+            { id: 'wedding-invitations', name: 'Wedding Invitations' },
+            { id: 'wedding-menus', name: 'Wedding Menus' },
+            { id: 'wedding-rsvps', name: 'Wedding RSVP’s' },
+            { id: 'save-the-dates', name: 'Save the Dates' },
+            { id: 'wedding-seating-charts', name: 'Wedding Seating Charts' },
+            { id: 'wedding-timelines', name: 'Wedding Timelines' },
         ]
     }
 ];
