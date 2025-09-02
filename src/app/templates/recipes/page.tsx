@@ -4,6 +4,12 @@ import TemplateGrid from '@/components/template-grid';
 import { categories, templates } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 export const metadata: Metadata = {
   title: 'Free Recipe Templates for Google Docs - Printable & Editable',
@@ -15,7 +21,14 @@ export default function CategoryPage() {
   const category = categories.find(c => c.name.toLowerCase() === categoryName.toLowerCase());
 
   if (!category) {
-    notFound();
+    // Let's check subcategories
+     for (const mainCategory of categories) {
+      const subCategory = mainCategory.children?.find(c => c.name.toLowerCase() === categoryName.toLowerCase());
+      if (subCategory) {
+        break;
+      }
+    }
+    if(!category) notFound();
   }
 
   const categoryTemplates = templates.filter(t => t.category.toLowerCase() === categoryName.toLowerCase());
@@ -79,32 +92,32 @@ export default function CategoryPage() {
         <div className="mt-16">
             <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
             <div className="max-w-4xl mx-auto">
-                <div className="space-y-4">
-                    <div>
-                        <h4 className="font-bold text-lg mb-2">How do I access and use these recipe templates?</h4>
-                        <p className="text-muted-foreground">
-                           It’s simple! Just browse our collection, click on the recipe template you like, and it will open in Google Docs. From there, select "File" > "Make a copy" to save it to your personal Google Drive, where you can start adding your own recipes.
-                        </p>
-                    </div>
-                    <div>
-                        <h4 className="font-bold text-lg mb-2">Can I add my own photos to the recipe templates?</h4>
-                        <p className="text-muted-foreground">
-                            Absolutely! We encourage it. All our templates are fully customizable. You can easily insert your own food photos to make your recipes look delicious and personal. Just click to replace the placeholder images.
-                        </p>
-                    </div>
-                    <div>
-                        <h4 className="font-bold text-lg mb-2">Are these templates suitable for printing?</h4>
-                        <p className="text-muted-foreground">
-                            Yes, all our templates are designed to be printer-friendly. Whether you want to print on standard paper for a binder or on cardstock for recipe cards, the templates are formatted for high-quality results. Just go to "File" > "Print" in Google Docs.
-                        </p>
-                    </div>
-                    <div>
-                        <h4 className="font-bold text-lg mb-2">Can I create a shared family cookbook with these templates?</h4>
-                        <p className="text-muted-foreground">
-                           Yes, that's a perfect use for them! Because they're in Google Docs, you can use the "Share" button to invite family members to view or edit the document. It's a wonderful way to collaboratively build a collection of your family's most cherished recipes in one place.
-                        </p>
-                    </div>
-                </div>
+              <Accordion type="single" collapsible className="w-full">
+                  <AccordionItem value="item-1">
+                      <AccordionTrigger className="text-lg font-bold">How do I access and use these recipe templates?</AccordionTrigger>
+                      <AccordionContent className="text-muted-foreground">
+                         It’s simple! Just browse our collection, click on the recipe template you like, and it will open in Google Docs. From there, select "File" > "Make a copy" to save it to your personal Google Drive, where you can start adding your own recipes.
+                      </AccordionContent>
+                  </AccordionItem>
+                  <AccordionItem value="item-2">
+                      <AccordionTrigger className="text-lg font-bold">Can I add my own photos to the recipe templates?</AccordionTrigger>
+                      <AccordionContent className="text-muted-foreground">
+                          Absolutely! We encourage it. All our templates are fully customizable. You can easily insert your own food photos to make your recipes look delicious and personal. Just click to replace the placeholder images.
+                      </AccordionContent>
+                  </AccordionItem>
+                  <AccordionItem value="item-3">
+                      <AccordionTrigger className="text-lg font-bold">Are these templates suitable for printing?</AccordionTrigger>
+                      <AccordionContent className="text-muted-foreground">
+                          Yes, all our templates are designed to be printer-friendly. Whether you want to print on standard paper for a binder or on cardstock for recipe cards, the templates are formatted for high-quality results. Just go to "File" > "Print" in Google Docs.
+                      </AccordionContent>
+                  </AccordionItem>
+                  <AccordionItem value="item-4">
+                      <AccordionTrigger className="text-lg font-bold">Can I create a shared family cookbook with these templates?</AccordionTrigger>
+                      <AccordionContent className="text-muted-foreground">
+                         Yes, that's a perfect use for them! Because they're in Google Docs, you can use the "Share" button to invite family members to view or edit the document. It's a wonderful way to collaboratively build a collection of your family's most cherished recipes in one place.
+                      </AccordionContent>
+                  </AccordionItem>
+              </Accordion>
             </div>
         </div>
       </section>
