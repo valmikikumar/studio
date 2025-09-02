@@ -1,47 +1,59 @@
-import { Facebook, Instagram, Twitter } from "lucide-react";
 import Link from "next/link";
+import { Button } from "../ui/button";
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-800 text-gray-400 mt-16">
+    <footer className="bg-background border-t mt-16 text-sm">
       <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="space-y-4">
-              <Link href="/" className="flex items-center space-x-2 mb-4">
-                <span className="font-bold text-2xl text-white">GDOC</span>
-              </Link>
-              <p className="text-sm max-w-xs">
-                The most comprehensive online collection of templates for Google Docs, Slides, & Sheets.
-              </p>
-              <div className="flex space-x-4">
-                <Link href="#" className="text-gray-400 hover:text-white"><Facebook size={20} /></Link>
-                <Link href="#" className="text-gray-400 hover:text-white"><Twitter size={20} /></Link>
-                <Link href="#" className="text-gray-400 hover:text-white"><Instagram size={20} /></Link>
-              </div>
-            </div>
-
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 text-muted-foreground">
             <div>
-              <h4 className="font-semibold mb-4 text-white">Links</h4>
+              <h4 className="font-semibold mb-4 text-foreground">Features</h4>
               <ul className="space-y-2">
-                <li><Link href="#" className="hover:text-white">Cookie Policy</Link></li>
-                <li><Link href="#" className="hover:text-white">Privacy Policy</Link></li>
-                <li><Link href="#" className="hover:text-white">Terms & Conditions</Link></li>
+                <li><Link href="#" className="hover:text-primary">Docs</Link></li>
+                <li><Link href="#" className="hover:text-primary">Slides</Link></li>
+                <li><Link href="#" className="hover:text-primary">Sheets</Link></li>
+                <li><Link href="#" className="hover:text-primary">Forms</Link></li>
               </ul>
             </div>
-
             <div>
-              <h4 className="font-semibold mb-4 text-white">Resources</h4>
+              <h4 className="font-semibold mb-4 text-foreground">Explore</h4>
               <ul className="space-y-2">
-                <li><Link href="#" className="hover:text-white">About</Link></li>
-                <li><Link href="#" className="hover:text-white">Blog</Link></li>
-                <li><Link href="#" className="hover:text-white">Contact</Link></li>
+                <li><Link href="#" className="hover:text-primary">Design</Link></li>
+                <li><Link href="#" className="hover:text-primary">Pro</Link></li>
+                <li><Link href="#" className="hover:text-primary">Business</Link></li>
+                <li><Link href="#" className="hover:text-primary">Education</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4 text-foreground">Community</h4>
+              <ul className="space-y-2">
+                <li><Link href="#" className="hover:text-primary">Creators</Link></li>
+                <li><Link href="#" className="hover:text-primary">Affiliates</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4 text-foreground">Company</h4>
+              <ul className="space-y-2">
+                <li><Link href="#" className="hover:text-primary">About</Link></li>
+                <li><Link href="#" className="hover:text-primary">Careers</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4 text-foreground">Support</h4>
+              <ul className="space-y-2">
+                <li><Link href="#" className="hover:text-primary">Help Center</Link></li>
               </ul>
             </div>
         </div>
       </div>
-       <div className="border-t border-gray-700">
-        <div className="container mx-auto px-4 py-4 text-center text-sm">
-            Copyright © {new Date().getFullYear()} GDOC. All rights reserved.
+       <div className="border-t">
+        <div className="container mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center text-xs text-muted-foreground">
+            <div className="flex space-x-4 mb-4 md:mb-0">
+                <span>© {new Date().getFullYear()} GDOC</span>
+                <Link href="#" className="hover:text-primary">Terms</Link>
+                <Link href="#" className="hover:text-primary">Privacy</Link>
+            </div>
+            <Button variant="outline" size="sm">English (United States)</Button>
         </div>
       </div>
     </footer>

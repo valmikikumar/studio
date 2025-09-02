@@ -8,9 +8,10 @@ import {
   SheetContent,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { Menu, Search, Facebook, Twitter, Instagram } from "lucide-react";
+import { Menu, Search, Bell, HelpCircle } from "lucide-react";
 import CategorySidebar from "../category-sidebar";
 import { categories } from "@/lib/data";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export default function Header() {
   return (
@@ -33,15 +34,17 @@ export default function Header() {
           </SheetContent>
         </Sheet>
       
-        <div className="mr-4 hidden md:flex">
+        <div className="mr-4 hidden md:flex items-center">
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <span className="font-bold text-2xl">
               GDOC
             </span>
           </Link>
           <nav className="flex items-center space-x-6 text-sm font-medium">
-            <Link href="/templates" className="hover:text-primary">Templates</Link>
-            <Link href="/types" className="hover:text-primary">Types</Link>
+            <Link href="#" className="hover:text-primary">Docs</Link>
+            <Link href="#" className="hover:text-primary">Slides</Link>
+            <Link href="#" className="hover:text-primary">Sheets</Link>
+            <Link href="#" className="hover:text-primary">More</Link>
           </nav>
         </div>
 
@@ -52,17 +55,25 @@ export default function Header() {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
                   type="search"
-                  placeholder="Search templates..."
-                  className="w-full pl-9 md:w-64 lg:w-80 bg-gray-100 border-transparent focus:bg-white focus:border-input"
+                  placeholder="Search..."
+                  className="w-full pl-9 md:w-48 lg:w-64"
                 />
               </div>
             </form>
           </div>
           <nav className="hidden md:flex md:items-center md:space-x-3 text-muted-foreground">
-            <Link href="#" className="hover:text-primary"><Facebook size={20}/></Link>
-            <Link href="#" className="hover:text-primary"><Twitter size={20}/></Link>
-            <Link href="#" className="hover:text-primary"><Instagram size={20}/></Link>
+             <Button variant="ghost" size="icon">
+                <HelpCircle size={20}/>
+             </Button>
+             <Button variant="ghost" size="icon">
+                <Bell size={20}/>
+             </Button>
+             <Avatar className="h-8 w-8">
+                <AvatarImage src="https://picsum.photos/100" alt="User" />
+                <AvatarFallback>U</AvatarFallback>
+            </Avatar>
           </nav>
+          <Button>Create</Button>
         </div>
       </div>
     </header>
