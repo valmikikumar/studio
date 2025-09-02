@@ -1,8 +1,13 @@
 
+"use client";
+
 import CategorySidebar from '@/components/category-sidebar';
 import TemplateGrid from '@/components/template-grid';
 import { categories, templates } from '@/lib/data';
 import type { Metadata } from 'next';
+import { useState } from 'react';
+import type { Template } from '@/lib/types';
+import TemplateFilters from '@/components/template-filters';
 import {
   Accordion,
   AccordionContent,
@@ -10,12 +15,16 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
+/*
 export const metadata: Metadata = {
   title: 'Free Google Docs Templates - Editable & Printable for All Your Needs',
   description: 'Discover our extensive collection of free templates for Google Docs, Sheets, and Slides. Easily editable and printable for business, education, and personal use. Download now!',
 };
+*/
 
 export default function TemplatesPage() {
+  const [filteredTemplates, setFilteredTemplates] = useState<Template[]>(templates);
+
   return (
     <div className="container mx-auto px-4 py-8">
       <section className="mb-8 text-center md:text-left">
@@ -31,7 +40,11 @@ export default function TemplatesPage() {
         </aside>
 
         <main className="lg:col-span-4">
-          <TemplateGrid templates={templates} />
+           <TemplateFilters
+            templates={templates}
+            onFilterChange={setFilteredTemplates}
+          />
+          <TemplateGrid templates={filteredTemplates} />
         </main>
       </div>
 
