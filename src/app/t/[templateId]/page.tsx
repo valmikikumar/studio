@@ -7,6 +7,41 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import TemplateCard from '@/components/template-card';
 import { Calendar, FileText, Ruler, Laptop, Star, Download, Share2, Pin } from 'lucide-react';
+import type { Metadata } from 'next';
+
+export async function generateMetadata({ params }: { params: { templateId: string } }): Promise<Metadata> {
+  const template = templates.find(t => t.id === params.templateId);
+
+  if (!template) {
+    return {
+      title: 'Template Not Found',
+      description: 'The template you are looking for does not exist.',
+    };
+  }
+
+  const title = `${template.title} - Free Google ${template.type} Template`;
+  const description = `Download our free, professional ${template.title} template for Google ${template.type}. Easy to edit and customize. ${template.description.substring(0, 120)}...`;
+  const keywords = ['google doc template', `google doc ${template.category.toLowerCase()} template`, template.title, ...template.tags];
+
+  return {
+    title,
+    description,
+    keywords,
+    openGraph: {
+        title,
+        description,
+        images: [
+            {
+                url: template.coverUrl,
+                width: 800,
+                height: 600,
+                alt: title,
+            },
+        ],
+    },
+  };
+}
+
 
 export default function TemplatePage({ params }: { params: { templateId: string } }) {
   const template = templates.find(t => t.id === params.templateId);
