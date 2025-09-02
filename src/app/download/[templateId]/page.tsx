@@ -31,6 +31,14 @@ export default function DownloadPage({ params }: { params: { templateId: string 
     .filter(t => t.category === template.category && t.id !== template.id)
     .slice(0, 18);
 
+    const googleDocsLink = template.id === '67' 
+    ? 'https://docs.google.com/document/d/16d2UvcMKx7_XnwQZ0BLTKGZsVtcyCADwp-2bnefuFPo/template/preview' 
+    : '#';
+
+    const officeLink = template.id === '67'
+    ? '#' // Placeholder for MS Office link
+    : '#';
+
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -47,10 +55,10 @@ export default function DownloadPage({ params }: { params: { templateId: string 
                 {buttonsVisible ? (
                     <>
                         <Button asChild size="lg" className="w-full">
-                            <Link href="#">Start editing now in Google Docs</Link>
+                            <Link href={googleDocsLink}>Start editing now in Google Docs</Link>
                         </Button>
                         <Button asChild variant="outline" size="lg" className="w-full border-primary text-primary hover:bg-primary/10 hover:text-primary">
-                            <Link href="#">Download version for Microsoft Office</Link>
+                            <Link href={officeLink}>Download version for Microsoft Office</Link>
                         </Button>
                     </>
                 ) : (
