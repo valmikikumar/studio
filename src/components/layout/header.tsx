@@ -21,6 +21,7 @@ import {
 import GooDocsLogo from "./GooDocsLogo";
 import { cn } from "@/lib/utils";
 import type { Category } from "@/lib/types";
+import { useRouter } from 'next/navigation';
 
 function MegaMenu() {
   const templateCategory: Category = {
@@ -98,6 +99,16 @@ ListItem.displayName = "ListItem"
 
 
 export default function Header() {
+  const router = useRouter();
+  const [searchQuery, setSearchQuery] = React.useState('');
+
+  const handleSearchSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      router.push(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
+    }
+  };
+  
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background">
       <div className="bg-blue-700 text-white">
@@ -147,12 +158,14 @@ export default function Header() {
                   </Link>
               </div>
               <div className="flex-1">
-                <form>
+                <form onSubmit={handleSearchSubmit}>
                   <div className="relative">
                     <Input
                       type="search"
                       placeholder="Search thousands of templates ..."
                       className="w-full pl-4 pr-10 border-gray-300 focus:border-primary focus:ring-primary h-10"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
                     />
                     <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                   </div>
@@ -172,12 +185,14 @@ export default function Header() {
           <div className="flex flex-1 items-center justify-between">
             <MegaMenu />
             <div className="w-full max-w-sm">
-              <form>
+              <form onSubmit={handleSearchSubmit}>
                 <div className="relative">
                   <Input
                     type="search"
                     placeholder="Search thousands of templates ..."
                     className="w-full pl-4 pr-10 border-gray-300 focus:border-primary focus:ring-primary"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
                   />
                   <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                 </div>
