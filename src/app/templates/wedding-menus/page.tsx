@@ -3,6 +3,19 @@ import CategorySidebar from '@/components/category-sidebar';
 import TemplateGrid from '@/components/template-grid';
 import { categories, templates } from '@/lib/data';
 import { notFound } from 'next/navigation';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+    title: 'Exquisite Wedding Menu Templates for Google Docs - Free & Editable',
+    description: 'Design a beautiful wedding menu with our free Google Docs templates. Choose from elegant, modern, and classic designs. Fully customizable and printable.',
+};
+
 
 export default function CategoryPage() {
   const categoryName = 'Wedding Menus';
@@ -50,54 +63,38 @@ export default function CategoryPage() {
             <p>
               Furthermore, a beautifully printed menu becomes a cherished keepsake for you and your guests. Many attendees love to take menus home as a memento of the special day, reminding them of the wonderful celebration and the delicious meal they enjoyed. It's a small detail that adds a significant touch of sophistication and thoughtfulness, elevating the overall perception of your event and making your guests feel truly special.
             </p>
-
-            <h3 className="text-2xl font-bold mt-8 mb-4">Designs for Every Wedding Style</h3>
-            <p>
-              Our diverse collection of wedding menu templates ensures you'll find the perfect match for your unique vision. If you're planning a romantic, classic wedding, explore our templates featuring elegant script fonts, delicate floral illustrations, and timeless borders. For a more contemporary and minimalist wedding, we offer chic designs with clean lines, modern typography, and a focus on sophisticated simplicity.
-            </p>
-            <p>
-             We also cater to specific themes, with templates perfect for bohemian, vintage, rustic, or destination weddings. Whether you envision a design with watercolor botanicals, glamorous art deco patterns, or simple, earthy kraft paper textures, our library has a template to bring your vision to life. Each design provides a perfect canvas for you to showcase your carefully selected courses, from appetizers to desserts.
-            </p>
-            
-            <h3 className="text-2xl font-bold mt-8 mb-4">Personalize Your Perfect Menu with Google Docs</h3>
-            <p>
-              The best part about our templates is their effortless customization in Google Docs. You don't need any design experience to create a menu that looks professionally made. Simply select your favorite template, make a copy, and start personalizing. Edit the text to include your specific dishes, descriptions, and wine pairings. Easily change the fonts and color palette to perfectly match your wedding colors and stationery suite.
-            </p>
-            <p>
-             You can add your monogram, wedding date, or a personal message to your guests to make the menu truly your own. The collaborative features of Google Docs also allow you to share the draft with your partner, wedding planner, or caterer for feedback before finalizing. Once your design is perfect, you can download it as a high-quality PDF, ready for printing at home or with a professional print shop.
-            </p>
           </div>
         </div>
 
         <div className="mt-16">
             <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
             <div className="max-w-4xl mx-auto">
-                <div className="space-y-4">
-                    <div>
-                        <h4 className="font-bold text-lg mb-2">How do I use these wedding menu templates?</h4>
-                        <p className="text-muted-foreground">
-                            Simply find a design you love, click on it, and select "File" > "Make a copy" in Google Docs. The template will be saved to your Google Drive, where you can edit it with your own menu details.
-                        </p>
-                    </div>
-                    <div>
-                        <h4 className="font-bold text-lg mb-2">Can I match the menu to my wedding invitations?</h4>
-                        <p className="text-muted-foreground">
-                            Absolutely. Our templates are fully customizable. You can adjust the colors, fonts, and graphical elements to coordinate with your existing wedding stationery for a cohesive look.
-                        </p>
-                    </div>
-                    <div>
-                        <h4 className="font-bold text-lg mb-2">What's the best way to print the menus?</h4>
-                        <p className="text-muted-foreground">
-                            For the best results, we recommend printing on a high-quality cardstock. You can download your finished menu as a PDF and print it at home or send it to a local or online print shop for a professional finish. Be sure to check paper weight and texture options to best match your wedding's style.
-                        </p>
-                    </div>
-                    <div>
-                        <h4 className="font-bold text-lg mb-2">Can I create different menu versions for guests with dietary needs?</h4>
-                        <p className="text-muted-foreground">
-                            Yes. Once you have your main menu design, you can easily create variations. Simply duplicate the file and edit the text to create special menus for vegetarian, gluten-free, or other dietary requirements. You can then place these specific menus at the appropriate place settings.
-                        </p>
-                    </div>
-                </div>
+              <Accordion type="single" collapsible className="w-full">
+                  <AccordionItem value="item-1">
+                      <AccordionTrigger className="text-lg font-bold">How do I use these wedding menu templates?</AccordionTrigger>
+                      <AccordionContent className="text-muted-foreground">
+                          Simply find a design you love, click on it, and select "File" > "Make a copy" in Google Docs. The template will be saved to your Google Drive, where you can edit it with your own menu details.
+                      </AccordionContent>
+                  </AccordionItem>
+                  <AccordionItem value="item-2">
+                      <AccordionTrigger className="text-lg font-bold">Can I match the menu to my wedding invitations?</AccordionTrigger>
+                      <AccordionContent className="text-muted-foreground">
+                          Absolutely. Our templates are fully customizable. You can adjust the colors, fonts, and graphical elements to coordinate with your existing wedding stationery for a cohesive look.
+                      </AccordionContent>
+                  </AccordionItem>
+                  <AccordionItem value="item-3">
+                      <AccordionTrigger className="text-lg font-bold">What's the best way to print the menus?</AccordionTrigger>
+                      <AccordionContent className="text-muted-foreground">
+                          For the best results, we recommend printing on a high-quality cardstock. You can download your finished menu as a PDF and print it at home or send it to a local or online print shop for a professional finish. Be sure to check paper weight and texture options to best match your wedding's style.
+                      </AccordionContent>
+                  </AccordionItem>
+                  <AccordionItem value="item-4">
+                      <AccordionTrigger className="text-lg font-bold">Can I create different menu versions for guests with dietary needs?</AccordionTrigger>
+                      <AccordionContent className="text-muted-foreground">
+                          Yes. Once you have your main menu design, you can easily create variations. Simply duplicate the file and edit the text to create special menus for vegetarian, gluten-free, or other dietary requirements. You can then place these specific menus at the appropriate place settings.
+                      </AccordionContent>
+                  </AccordionItem>
+              </Accordion>
             </div>
         </div>
       </section>
