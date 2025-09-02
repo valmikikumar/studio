@@ -68,13 +68,7 @@ export default function DownloadPage({ params }: { params: { templateId: string 
                 )}
             </div>
              <div className="text-center">
-                <p className="text-sm mb-2 text-muted-foreground">We value your opinion on our templates!</p>
-                <div className="flex justify-center items-center gap-1">
-                    {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="w-6 h-6 text-yellow-400 fill-current" />
-                    ))}
-                </div>
-                 <p className="text-sm mt-2 text-muted-foreground">Help us to be better... vote for us!</p>
+                {/* Removed rating section */}
             </div>
         </div>
       </div>

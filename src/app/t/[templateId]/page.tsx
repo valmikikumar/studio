@@ -70,17 +70,7 @@ export default function TemplatePage({ params }: { params: { templateId: string 
             </ul>
           </div>
           
-          <div className="my-6">
-            <p className="text-sm mb-2 text-center text-muted-foreground">We value your opinion on our templates. Help us improve!</p>
-            <div className="flex justify-center items-center gap-1">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-6 h-6 text-yellow-400 fill-current" />
-              ))}
-            </div>
-             <p className="text-sm mt-2 text-center text-muted-foreground">(4.89 of 188 votes)</p>
-          </div>
-
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3 mt-6">
             <Button asChild size="lg" className="w-full">
               <Link href={`/download/${template.id}`}>
                 <Download className="mr-2 h-5 w-5" />
