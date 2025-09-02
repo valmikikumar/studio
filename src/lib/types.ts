@@ -1,5 +1,7 @@
+
 export type Template = {
   id: string;
+  slug: string;
   title: string;
   description: string;
   coverUrl: string;
@@ -15,3 +17,5 @@ export type Category = {
   count: number;
   children?: Category[];
 };
+
+    

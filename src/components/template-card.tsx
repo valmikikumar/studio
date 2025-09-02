@@ -1,3 +1,4 @@
+
 import type { Template } from "@/lib/types";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,9 +9,10 @@ interface TemplateCardProps {
 
 export default function TemplateCard({ template }: TemplateCardProps) {
   const hint = template.tags.slice(0, 2).join(' ');
+  const categorySlug = template.category.toLowerCase().replace(/ /g, '-');
 
   return (
-    <Link href={`/t/${template.id}`} className="group block">
+    <Link href={`/templates/${categorySlug}/${template.slug}`} className="group block">
       <div className="overflow-hidden rounded-md border bg-card text-card-foreground shadow-sm transition-all hover:shadow-lg">
         <div className="relative aspect-[3/4] overflow-hidden">
           <Image
@@ -28,3 +30,5 @@ export default function TemplateCard({ template }: TemplateCardProps) {
     </Link>
   );
 }
+
+    
