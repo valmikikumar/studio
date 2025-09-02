@@ -3,7 +3,7 @@ import * as React from "react"
 import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Button, type ButtonProps } from "@/components/ui/button"
+import { Button, type ButtonProps, buttonVariants } from "@/components/ui/button"
 
 const Pagination = ({ className, ...props }: React.ComponentProps<"nav">) => (
   <nav
@@ -49,12 +49,10 @@ const PaginationLink = ({
   <a
     aria-current={isActive ? "page" : undefined}
     className={cn(
-      "h-10 w-10 flex items-center justify-center rounded-md",
-      "hover:bg-accent",
-      {
-        "bg-primary text-primary-foreground": isActive,
-        "bg-transparent": !isActive,
-      },
+      buttonVariants({
+        variant: isActive ? "default" : "ghost",
+        size,
+      }),
       className
     )}
     {...props}

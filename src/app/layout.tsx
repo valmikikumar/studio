@@ -12,8 +12,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'TemplateFlow',
-  description: 'Discover and download high-quality templates for your projects.',
+  title: 'GDOC',
+  description: 'Free Templates for Google Docs',
 };
 
 export default function RootLayout({
