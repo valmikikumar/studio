@@ -4,7 +4,6 @@
 import CategorySidebar from '@/components/category-sidebar';
 import TemplateGrid from '@/components/template-grid';
 import { categories, templates } from '@/lib/data';
-import type { Metadata } from 'next';
 import { useState } from 'react';
 import type { Template } from '@/lib/types';
 import TemplateFilters from '@/components/template-filters';
@@ -14,13 +13,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import MobileCategoryNav from '@/components/mobile-category-nav';
 
-/*
-export const metadata: Metadata = {
-  title: 'Free Google Docs Templates - Editable & Printable for All Your Needs',
-  description: 'Discover our extensive collection of free templates for Google Docs, Sheets, and Slides. Easily editable and printable for business, education, and personal use. Download now!',
-};
-*/
 
 export default function TemplatesPage() {
   const [filteredTemplates, setFilteredTemplates] = useState<Template[]>(templates);
@@ -40,6 +34,9 @@ export default function TemplatesPage() {
         </aside>
 
         <main className="lg:col-span-4">
+           <div className="lg:hidden mb-6">
+              <MobileCategoryNav categories={categories} />
+           </div>
            <TemplateFilters
             templates={templates}
             onFilterChange={setFilteredTemplates}
@@ -93,12 +90,6 @@ export default function TemplatesPage() {
                   <AccordionTrigger className="text-lg font-bold">Can I use these templates with Microsoft Office or Apple Pages?</AccordionTrigger>
                   <AccordionContent className="text-muted-foreground">
                    Absolutely. Once you have made a copy of the template in your Google Drive, you can go to "File" > "Download" and choose your desired format, such as Microsoft Word (.docx) for documents, Excel (.xlsx) for spreadsheets, or PowerPoint (.pptx) for presentations. You can then edit them offline in your preferred software.
-                  </AccordionContent>
-                </AccordionItem>
-                <AccordionItem value="item-4">
-                  <AccordionTrigger className="text-lg font-bold">Do I need to give attribution when I use a template?</AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground">
-                    No, attribution is not required. You are free to use our templates for your personal, educational, and business projects without any need to credit our site. However, we always appreciate it if you share our resource with others who might find it useful!
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>

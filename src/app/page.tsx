@@ -1,4 +1,3 @@
-
 "use client";
 
 import CategorySidebar from '@/components/category-sidebar';
@@ -7,6 +6,7 @@ import { categories, templates } from '@/lib/data';
 import { useState } from 'react';
 import type { Template } from '@/lib/types';
 import TemplateFilters from '@/components/template-filters';
+import MobileCategoryNav from '@/components/mobile-category-nav';
 
 export default function Home() {
   const [filteredTemplates, setFilteredTemplates] = useState<Template[]>(templates);
@@ -26,6 +26,9 @@ export default function Home() {
         </aside>
 
         <main className="lg:col-span-4">
+          <div className="lg:hidden mb-6">
+              <MobileCategoryNav categories={categories} />
+          </div>
           <TemplateFilters
             templates={templates}
             onFilterChange={setFilteredTemplates}
