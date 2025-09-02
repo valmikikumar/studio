@@ -1,3 +1,4 @@
+
 "use client";
 
 import * as React from 'react';
@@ -45,7 +46,7 @@ function MegaMenu() {
                 {category.children?.map((childCategory) => (
                   <div key={childCategory.id} className="flex flex-col">
                      <h3 className="mb-2 font-semibold text-foreground">
-                        <Link href={`/templates/${childCategory.name.toLowerCase().replace(/ /g, '-')}`} legacyBehavior passHref>
+                        <Link href={`/templates/${childCategory.name.toLowerCase().replace(/ /g, '-')}`} legacyBehavior={false} passHref>
                           <NavigationMenuLink>
                               {childCategory.name}
                           </NavigationMenuLink>
@@ -63,7 +64,7 @@ function MegaMenu() {
           </NavigationMenuItem>
         ))}
          <NavigationMenuItem>
-            <Link href="/templates/personal" legacyBehavior passHref>
+            <Link href="/templates/personal" legacyBehavior={false} passHref asChild>
               <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                 Personal
               </NavigationMenuLink>
@@ -74,21 +75,23 @@ function MegaMenu() {
   );
 }
 
-const ListItem = React.forwardRef<React.ElementRef<"a">, React.ComponentPropsWithoutRef<"a">>(({ className, title, ...props }, ref) => {
+const ListItem = React.forwardRef<React.ElementRef<"a">, React.ComponentPropsWithoutRef<"a">>(({ className, title, href, ...props }, ref) => {
   return (
     <li>
-      <NavigationMenuLink asChild>
-        <a
-          ref={ref}
-          className={cn(
-            'block select-none space-y-1 rounded-md p-2 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground text-sm text-muted-foreground',
-            className
-          )}
-          {...props}
-        >
-          <div className="text-sm font-normal leading-none">{title}</div>
-        </a>
-      </NavigationMenuLink>
+      <Link href={href || '#'} legacyBehavior={false} passHref>
+        <NavigationMenuLink asChild>
+          <a
+            ref={ref}
+            className={cn(
+              'block select-none space-y-1 rounded-md p-2 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground text-sm text-muted-foreground',
+              className
+            )}
+            {...props}
+          >
+            <div className="text-sm font-normal leading-none">{title}</div>
+          </a>
+        </NavigationMenuLink>
+      </Link>
     </li>
   );
 });
