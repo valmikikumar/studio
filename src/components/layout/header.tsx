@@ -4,42 +4,93 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, Search, ChevronDown, Crown } from "lucide-react";
+import { Menu, Search, Crown } from "lucide-react";
 import CategorySidebar from "../category-sidebar";
 import { categories } from "@/lib/data";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
+} from "@/components/ui/navigation-menu";
 import GooDocsLogo from "./GooDocsLogo";
+import { cn } from "@/lib/utils";
+import type { Category } from "@/lib/types";
 
-function NavMenu() {
-  const menuItems = ["Templates", "Business", "Education", "Personal"];
+function MegaMenu() {
+  const templateCategory: Category = {
+    id: "templates",
+    name: "Templates",
+    children: categories,
+    count: categories.reduce((acc, c) => acc + c.count, 0)
+  };
+
+  const navCategories: Category[] = [
+    templateCategory,
+    ...categories,
+  ];
 
   return (
-    <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
-      {menuItems.map((item) => (
-        <DropdownMenu key={item}>
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant="ghost"
-              className="flex items-center gap-1 hover:text-primary"
-            >
-              {item} <ChevronDown className="h-4 w-4" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent>
-            <DropdownMenuItem>Item 1</DropdownMenuItem>
-            <DropdownMenuItem>Item 2</DropdownMenuItem>
-            <DropdownMenuItem>Item 3</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      ))}
-    </nav>
+    <NavigationMenu>
+      <NavigationMenuList>
+        {navCategories.filter(c => c.id !== 'personal').map((category) => (
+          <NavigationMenuItem key={category.id}>
+            <NavigationMenuTrigger>{category.name}</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <div className="grid w-[600px] grid-cols-3 gap-x-4 gap-y-2 p-4 md:w-[700px] lg:w-[800px]">
+                {category.children?.map((childCategory) => (
+                  <div key={childCategory.id} className="flex flex-col">
+                    <h3 className="mb-2 font-semibold text-foreground">
+                      <Link href={`/templates/${childCategory.name.toLowerCase().replace(/ /g, '-')}`} passHref legacyBehavior>
+                        <NavigationMenuLink>
+                            {childCategory.name}
+                        </NavigationMenuLink>
+                      </Link>
+                    </h3>
+                    <ul className="space-y-1">
+                      {childCategory.children?.map((item) => (
+                        <ListItem key={item.id} href={`/templates/${item.name.toLowerCase().replace(/ /g, '-')}`} title={item.name} />
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+        ))}
+         <NavigationMenuItem>
+            <Link href="/templates" legacyBehavior passHref>
+              <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                Personal
+              </NavigationMenuLink>
+            </Link>
+          </NavigationMenuItem>
+      </NavigationMenuList>
+    </NavigationMenu>
   );
 }
+
+const ListItem = ({ className, title, href }: { className?: string; title: string; href: string; }) => {
+  return (
+    <li>
+      <NavigationMenuLink asChild>
+        <Link
+          href={href}
+          className={cn(
+            'block select-none space-y-1 rounded-md p-2 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground text-sm text-muted-foreground',
+            className
+          )}
+        >
+          <div className="text-sm font-normal leading-none">{title}</div>
+        </Link>
+      </NavigationMenuLink>
+    </li>
+  );
+};
+
 
 export default function Header() {
   return (
@@ -84,7 +135,7 @@ export default function Header() {
         </div>
 
         <div className="hidden md:flex flex-1 items-center justify-between">
-          <NavMenu />
+          <MegaMenu />
 
           <div className="w-full max-w-sm">
             <form>

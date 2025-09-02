@@ -10,13 +10,15 @@ import {
 
 interface CategorySidebarProps {
   categories: Category[];
+  isSubcategory?: boolean;
 }
 
 function CategoryListItem({ category }: { category: Category }) {
+  const linkPath = category.name.toLowerCase().replace(/ /g, '-').replace(/’/g, '');
   return (
     <li>
       <Link
-        href={`/templates/${category.name.toLowerCase().replace(/ /g, '-')}`}
+        href={`/templates/${linkPath}`}
         className="flex justify-between items-center py-1 text-sm text-muted-foreground hover:text-primary group"
       >
         <span className="group-hover:underline">{category.name}</span>
@@ -28,16 +30,23 @@ function CategoryListItem({ category }: { category: Category }) {
   );
 }
 
-export default function CategorySidebar({ categories }: CategorySidebarProps) {
+export default function CategorySidebar({ categories, isSubcategory = false }: CategorySidebarProps) {
+  const Wrapper = isSubcategory ? 'div' : Accordion;
+  const wrapperProps = isSubcategory ? {} : { type: "multiple", defaultValue: categories.map(c => c.id), className: "w-full" };
+
   return (
-    <div className="sticky top-24">
-      <h3 className="text-sm font-semibold mb-2 text-muted-foreground">CATEGORIES</h3>
-      <Accordion type="multiple" defaultValue={categories.map(c => c.id)} className="w-full">
+    <div className={!isSubcategory ? 'sticky top-24' : ''}>
+      {!isSubcategory && (
+        <h3 className="text-sm font-semibold mb-2 text-muted-foreground">CATEGORIES</h3>
+      )}
+      <Wrapper {...wrapperProps}>
         {categories.map((category) => (
           <AccordionItem value={category.id} key={category.id}>
             <AccordionTrigger className="py-2 text-sm font-medium hover:no-underline">
                 <div className="flex justify-between items-center w-full">
-                    <span>{category.name}</span>
+                    <Link href={`/templates/${category.name.toLowerCase().replace(/ /g, '-')}`} className="hover:underline">
+                      <span>{category.name}</span>
+                    </Link>
                     <Badge variant="secondary" className="bg-gray-100 text-gray-600 mr-2">
                         {category.count}
                     </Badge>
@@ -52,7 +61,7 @@ export default function CategorySidebar({ categories }: CategorySidebarProps) {
             </AccordionContent>
           </AccordionItem>
         ))}
-      </Accordion>
+      </Wrapper>
     </div>
   );
 }
