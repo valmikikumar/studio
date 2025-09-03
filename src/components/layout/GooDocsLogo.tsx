@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 export default function GooDocsLogo() {
   return (
     <div className="flex items-center text-2xl font-bold text-blue-500">
-      <span>Goo</span>
+      <span>Goog</span>
       <div className="relative mx-[-2px]">
         <span>D</span>
         <svg
