@@ -128,18 +128,18 @@ export default function AdminPage() {
                     render={({ field }) => (
                         <FormItem>
                             <FormLabel>Category</FormLabel>
-                             <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
                                 <FormControl>
                                 <SelectTrigger>
                                     <SelectValue placeholder="Select a category" />
                                 </SelectTrigger>
                                 </FormControl>
                                 <SelectContent>
-                                {categories.map(cat => (
+                                {categories.flatMap(cat => 
                                     cat.children ? cat.children.map(child => (
                                         <SelectItem key={child.id} value={child.name}>{child.name}</SelectItem>
                                     )) : <SelectItem key={cat.id} value={cat.name}>{cat.name}</SelectItem>
-                                ))}
+                                )}
                                 </SelectContent>
                             </Select>
                             <FormMessage />
@@ -152,7 +152,7 @@ export default function AdminPage() {
                     render={({ field }) => (
                         <FormItem>
                             <FormLabel>Template Type</FormLabel>
-                             <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
                                 <FormControl>
                                 <SelectTrigger>
                                     <SelectValue placeholder="Select a type" />
