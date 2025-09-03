@@ -17,8 +17,7 @@ import type { Template } from '@/lib/types';
 
 export async function generateMetadata({ params }: { params: { category: string } }): Promise<Metadata> {
   const categorySlug = params.category;
-  const category = categories.flatMap(c => c.children || c).find(c => c.name.toLowerCase().replace(/ /g, '-') === categorySlug);
-  const categoryName = category ? category.name : "Templates";
+  const categoryName = categorySlug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
 
   return {
     title: `Free ${categoryName} Templates for Google Docs`,
@@ -28,21 +27,13 @@ export async function generateMetadata({ params }: { params: { category: string 
 
 
 export default async function CategoryPage({ params }: { params: { category: string } }) {
-  const allTemplates = await getTemplates();
-
-  const categoryNameFromSlug = params.category.replace(/-/g, ' ');
-
-  const categoryTemplates = allTemplates.filter(t => 
-    t.category.toLowerCase().replace(/ /g, ' ') === categoryNameFromSlug
-  );
+  const categoryTemplates = await getTemplates(params.category);
 
   if (!categoryTemplates) {
     notFound();
   }
 
-  // This part is tricky without a proper data source for category descriptions.
-  // We will use a generic description for now.
-  const categoryName = categoryTemplates.length > 0 ? categoryTemplates[0].category : "Templates";
+  const categoryName = categoryTemplates.length > 0 ? categoryTemplates[0].category : params.category.replace(/-/g, ' ');
   
   return (
     <div className="container mx-auto px-4 py-8">
@@ -79,4 +70,3 @@ export default async function CategoryPage({ params }: { params: { category: str
     </div>
   );
 }
-

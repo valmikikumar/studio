@@ -1,44 +1,80 @@
 
 "use client";
 
-import { templates } from '@/lib/data';
-import { notFound } from 'next/navigation';
+import { getTemplates } from '@/services/templateService';
+import { notFound, useRouter } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Star } from 'lucide-react';
 import TemplateGrid from '@/components/template-grid';
+import type { Template } from '@/lib/types';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function DownloadPage({ params }: { params: { templateId: string } }) {
-  const template = templates.find(t => t.id === params.templateId);
+  const [template, setTemplate] = useState<Template | null>(null);
+  const [relatedTemplates, setRelatedTemplates] = useState<Template[]>([]);
+  const [allTemplates, setAllTemplates] = useState<Template[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [countdown, setCountdown] = useState(5);
   const [buttonsVisible, setButtonsVisible] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
+    const fetchAllTemplates = async () => {
+      try {
+        const templates = await getTemplates();
+        setAllTemplates(templates);
+        const currentTemplate = templates.find(t => t.id === params.templateId);
+
+        if (currentTemplate) {
+          setTemplate(currentTemplate);
+          const related = templates
+            .filter(t => t.category === currentTemplate.category && t.id !== currentTemplate.id)
+            .slice(0, 18);
+          setRelatedTemplates(related);
+        } else {
+          notFound();
+        }
+      } catch (error) {
+        console.error("Failed to fetch templates:", error);
+        notFound();
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchAllTemplates();
+  }, [params.templateId]);
+
+  useEffect(() => {
+    if (isLoading) return;
+
     if (countdown > 0) {
       const timer = setTimeout(() => setCountdown(countdown - 1), 1000);
       return () => clearTimeout(timer);
     } else {
       setButtonsVisible(true);
+      if (template?.gdocUrl) {
+        window.location.href = template.gdocUrl;
+      }
     }
-  }, [countdown]);
-  
-  if (!template) {
-    notFound();
+  }, [countdown, isLoading, template]);
+
+  if (isLoading) {
+    return (
+        <div className="container mx-auto px-4 py-8">
+            <div className="max-w-4xl mx-auto text-center space-y-4">
+                 <Skeleton className="h-10 w-3/4 mx-auto" />
+                 <Skeleton className="h-20 w-full mx-auto" />
+                 <Skeleton className="h-24 w-1/2 mx-auto" />
+            </div>
+        </div>
+    )
   }
   
-  const relatedTemplates = templates
-    .filter(t => t.category === template.category && t.id !== template.id)
-    .slice(0, 18);
-
-    const googleDocsLink = template.id === '67' 
-    ? 'https://docs.google.com/document/d/16d2UvcMKx7_XnwQZ0BLTKGZsVtcyCADwp-2bnefuFPo/template/preview' 
-    : '#';
-
-    const officeLink = template.id === '67'
-    ? '#' // Placeholder for MS Office link
-    : '#';
-
+  if (!template) {
+    return notFound();
+  }
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -55,11 +91,13 @@ export default function DownloadPage({ params }: { params: { templateId: string 
                 {buttonsVisible ? (
                     <>
                         <Button asChild size="lg" className="w-full">
-                            <Link href={googleDocsLink}>Start editing now in Google Docs</Link>
+                            <Link href={template.gdocUrl} target="_blank">Start editing now in Google Docs</Link>
                         </Button>
-                        <Button asChild variant="outline" size="lg" className="w-full border-primary text-primary hover:bg-primary/10 hover:text-primary">
-                            <Link href={officeLink}>Download version for Microsoft Office</Link>
-                        </Button>
+                        {template.wordFileUrl && (
+                             <Button asChild variant="outline" size="lg" className="w-full border-primary text-primary hover:bg-primary/10 hover:text-primary">
+                                <Link href={template.wordFileUrl} target="_blank">Download version for Microsoft Office</Link>
+                            </Button>
+                        )}
                     </>
                 ) : (
                     <div className="h-[92px] flex items-center justify-center bg-gray-100 rounded-md">
@@ -77,4 +115,3 @@ export default function DownloadPage({ params }: { params: { templateId: string 
     </div>
   );
 }
-

@@ -5,6 +5,8 @@ export type Template = {
   title: string;
   description: string;
   coverUrl: string;
+  gdocUrl: string;
+  wordFileUrl?: string;
   tags: string[];
   price: number;
   category: string;
@@ -17,5 +19,3 @@ export type Category = {
   count: number;
   children?: Category[];
 };
-
-    

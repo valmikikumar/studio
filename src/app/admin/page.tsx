@@ -25,8 +25,8 @@ const formSchema = z.object({
     tags: z.string().optional(),
     coverUrl: z.string().url("Please enter a valid URL"),
     gdocUrl: z.string().url("Please enter a valid Google Doc URL"),
+    wordFileUrl: z.string().url("Please enter a valid URL for the Word file").optional(),
     price: z.coerce.number().min(0).default(0),
-    // wordFile is not handled in this version
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -46,6 +46,7 @@ export default function AdminPage() {
         tags: "",
         coverUrl: "",
         gdocUrl: "",
+        wordFileUrl: "",
         price: 0,
     }
   });
@@ -211,6 +212,19 @@ export default function AdminPage() {
                     )}
                 />
             </div>
+             <FormField
+                control={form.control}
+                name="wordFileUrl"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Microsoft Word File URL (Optional)</FormLabel>
+                    <FormControl>
+                      <Input placeholder="https://example.com/document.docx" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
              <FormField
                 control={form.control}
                 name="price"

@@ -1,6 +1,6 @@
 
 import { db } from '@/lib/firebase';
-import { collection, addDoc, getDocs, serverTimestamp } from 'firebase/firestore';
+import { collection, addDoc, getDocs, serverTimestamp, query, where } from 'firebase/firestore';
 import type { Template } from '@/lib/types';
 
 // A type for the new template data coming from the form, excluding server-generated fields
@@ -8,7 +8,8 @@ export type NewTemplateData = Omit<Template, 'id' | 'slug'>;
 
 const generateSlug = (title: string, type: 'Docs' | 'Slides' | 'Sheets') => {
     const typeSlug = type.toLowerCase();
-    return `${title.toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '')}-free-google-${typeSlug}-template`;
+    const slug = title.toLowerCase().replace(/ & /g, ' and ').replace(/ /g, '-').replace(/[^\w-]+/g, '');
+    return `${slug}-free-google-${typeSlug}-template`;
 }
 
 // Function to add a new template to Firestore
@@ -27,12 +28,17 @@ export async function addTemplate(templateData: NewTemplateData): Promise<string
 }
 
 // Function to get all templates from Firestore
-export async function getTemplates(): Promise<Template[]> {
+export async function getTemplates(category?: string): Promise<Template[]> {
   try {
-    const querySnapshot = await getDocs(collection(db, "templates"));
+    let q = collection(db, "templates");
+    if (category) {
+        const categoryName = category.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+        // This is a simple implementation. For sub-categories you might need a more complex query.
+        q = query(collection(db, "templates"), where("category", "==", categoryName));
+    }
+    const querySnapshot = await getDocs(q);
     const templates: Template[] = [];
     querySnapshot.forEach((doc) => {
-      // Important: ensure the document data matches the Template type
       const data = doc.data();
       templates.push({
         id: doc.id,
@@ -40,6 +46,8 @@ export async function getTemplates(): Promise<Template[]> {
         title: data.title,
         description: data.description,
         coverUrl: data.coverUrl,
+        gdocUrl: data.gdocUrl,
+        wordFileUrl: data.wordFileUrl,
         tags: data.tags || [],
         price: data.price || 0,
         category: data.category,
