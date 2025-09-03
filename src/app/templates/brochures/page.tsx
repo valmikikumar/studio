@@ -1,18 +1,24 @@
 
 import CategorySidebar from '@/components/category-sidebar';
 import TemplateGrid from '@/components/template-grid';
-import { categories, templates } from '@/lib/data';
+import { categories } from '@/lib/data';
 import { notFound } from 'next/navigation';
+import { getTemplates } from '@/services/templateService';
+import type { Metadata } from 'next';
 
-export default function CategoryPage() {
+export const metadata: Metadata = {
+    title: 'Free Brochure Templates for Google Docs',
+    description: 'Elevate your marketing and communication efforts with our stunning collection of brochure templates for Google Docs. Perfect for businesses, events, and educational purposes, our free, fully-editable templates are designed to make a lasting impression.',
+};
+
+export default async function CategoryPage() {
+  const categorySlug = 'brochures';
+  const categoryTemplates = await getTemplates(categorySlug);
   const categoryName = 'Brochures';
-  const category = categories.find(c => c.name.toLowerCase() === categoryName.toLowerCase());
 
-  if (!category) {
+  if (!categoryTemplates) {
     notFound();
   }
-
-  const categoryTemplates = templates.filter(t => t.category.toLowerCase() === categoryName.toLowerCase());
 
   return (
     <div className="container mx-auto px-4 py-8">

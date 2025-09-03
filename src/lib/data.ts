@@ -4,9 +4,6 @@ import type { Template, Category } from './types';
 // This file now primarily manages the category structure.
 // Template data is now fetched from Firestore.
 
-// The hardcoded templates have been removed.
-export const templates: Template[] = [];
-
 const rawCategories: Omit<Category, 'count'>[] = [
     {
         id: 'business',
