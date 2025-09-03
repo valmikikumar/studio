@@ -25,7 +25,7 @@ const formSchema = z.object({
     tags: z.string().optional(),
     coverUrl: z.string().url("Please enter a valid URL"),
     gdocUrl: z.string().url("Please enter a valid Google Doc URL"),
-    wordFileUrl: z.string().url("Please enter a valid URL for the Word file").optional(),
+    wordFileUrl: z.string().url("Please enter a valid URL for the Word file").optional().or(z.literal('')),
     price: z.coerce.number().min(0).default(0),
 });
 
