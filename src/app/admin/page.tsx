@@ -15,6 +15,8 @@ import { z } from "zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { addTemplate } from "@/services/templateService";
+import { useState } from "react";
+import { Loader2 } from "lucide-react";
 
 
 const formSchema = z.object({
@@ -35,6 +37,7 @@ export default function AdminPage() {
   const { logout } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -57,6 +60,7 @@ export default function AdminPage() {
   }
 
   const onSubmit = async (data: FormData) => {
+    setIsSubmitting(true);
     const templateData = {
         ...data,
         tags: data.tags ? data.tags.split(',').map(tag => tag.trim()) : [],
@@ -76,6 +80,8 @@ export default function AdminPage() {
             title: "Upload Failed",
             description: "There was an error saving the template. Please try again.",
         });
+    } finally {
+        setIsSubmitting(false);
     }
   }
 
@@ -238,7 +244,10 @@ export default function AdminPage() {
                   </FormItem>
                 )}
               />
-              <Button type="submit">Upload Template</Button>
+              <Button type="submit" disabled={isSubmitting}>
+                {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                Upload Template
+              </Button>
             </form>
           </Form>
         </CardContent>
