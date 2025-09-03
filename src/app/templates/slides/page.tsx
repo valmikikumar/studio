@@ -1,7 +1,7 @@
 
 import CategorySidebar from '@/components/category-sidebar';
 import TemplateGrid from '@/components/template-grid';
-import { categories, templates } from '@/lib/data';
+import { categories } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import {
   Accordion,
@@ -10,6 +10,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import type { Metadata } from 'next';
+import { getTemplates } from '@/services/templateService';
 
 export const metadata: Metadata = {
     title: 'Free Google Slides Templates - Business, Education & More',
@@ -17,11 +18,12 @@ export const metadata: Metadata = {
 };
 
 
-export default function CategoryPage() {
+export default async function CategoryPage() {
+  const categorySlug = 'slides';
+  const categoryTemplates = await getTemplates(categorySlug);
   const categoryName = 'Slides';
-  const categoryTemplates = templates.filter(t => t.category.toLowerCase() === categoryName.toLowerCase());
 
-  if (!categoryTemplates || categoryTemplates.length === 0) {
+  if (!categoryTemplates) {
     notFound();
   }
 
