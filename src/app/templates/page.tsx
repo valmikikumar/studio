@@ -1,10 +1,11 @@
 
+
 "use client";
 
 import CategorySidebar from '@/components/category-sidebar';
 import TemplateGrid from '@/components/template-grid';
-import { categories, templates } from '@/lib/data';
-import { useState } from 'react';
+import { categories } from '@/lib/data';
+import { useEffect, useState } from 'react';
 import type { Template } from '@/lib/types';
 import TemplateFilters from '@/components/template-filters';
 import {
@@ -14,10 +15,30 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import MobileCategoryNav from '@/components/mobile-category-nav';
+import { getTemplates } from '@/services/templateService';
+import { Skeleton } from '@/components/ui/skeleton';
 
 
 export default function TemplatesPage() {
-  const [filteredTemplates, setFilteredTemplates] = useState<Template[]>(templates);
+  const [allTemplates, setAllTemplates] = useState<Template[]>([]);
+  const [filteredTemplates, setFilteredTemplates] = useState<Template[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchTemplates = async () => {
+      try {
+        const templatesFromDb = await getTemplates();
+        setAllTemplates(templatesFromDb);
+        setFilteredTemplates(templatesFromDb);
+      } catch (error) {
+        console.error("Failed to fetch templates:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchTemplates();
+  }, []);
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -38,10 +59,21 @@ export default function TemplatesPage() {
               <MobileCategoryNav categories={categories} />
            </div>
            <TemplateFilters
-            templates={templates}
+            templates={allTemplates}
             onFilterChange={setFilteredTemplates}
           />
-          <TemplateGrid templates={filteredTemplates} />
+           {isLoading ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+              {Array.from({ length: 12 }).map((_, i) => (
+                <div key={i} className="space-y-2">
+                  <Skeleton className="h-[400px] w-full" />
+                  <Skeleton className="h-4 w-3/4 mx-auto" />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <TemplateGrid templates={filteredTemplates} />
+          )}
         </main>
       </div>
 
@@ -66,7 +98,7 @@ export default function TemplatesPage() {
          <div>
           <h2 className="text-2xl font-bold mb-4">Beyond Docs: Templates for Sheets and Slides</h2>
           <p className="text-muted-foreground">
-           While "Docs" is in our name, our collection extends to Google Sheets and Google Slides, covering all your productivity needs. Manage your finances with our intuitive budget templates for Sheets, track complex projects with our Gantt charts, or organize data with our pre-formatted lists. When it's time to present, our Slides templates offer a wide range of designs, from sleek corporate pitch decks to creative portfolios, ensuring your message is delivered with impact and visual flair.
+           While "Docs" is in our name, our collection extends to Google Sheets and Slides, covering all your productivity needs. Manage your finances with our intuitive budget templates for Sheets, track complex projects with our Gantt charts, or organize data with our pre-formatted lists. When it's time to present, our Slides templates offer a wide range of designs, from sleek corporate pitch decks to creative portfolios, ensuring your message is delivered with impact and visual flair.
           </p>
         </div>
         
