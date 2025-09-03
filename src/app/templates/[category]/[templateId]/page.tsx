@@ -81,7 +81,7 @@ export default function TemplatePage({ params }: { params: { category: string, t
         </div>
         
         <div className="md:col-span-1">
-          <h1 className="text-3xl font-bold mb-1">{template.title} - Free Google {template.type} Template</h1>
+          <h1 className="text-3xl font-bold mb-1">{template.title}</h1>
           <p className="text-lg text-muted-foreground mb-6">Free Google {template.type} Template</p>
 
           <div className="bg-gray-50 p-4 rounded-lg border">
@@ -163,5 +163,3 @@ export default function TemplatePage({ params }: { params: { category: string, t
     </div>
   );
 }
-
-    
