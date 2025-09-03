@@ -1,6 +1,7 @@
 
 
-import { templates } from '@/lib/data';
+
+import { templates as staticTemplates } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -9,9 +10,11 @@ import { Badge } from '@/components/ui/badge';
 import TemplateCard from '@/components/template-card';
 import { Calendar, FileText, Ruler, Laptop, Download, Share2, Pin } from 'lucide-react';
 import type { Metadata } from 'next';
+import { getTemplates } from '@/services/templateService';
 
 export async function generateMetadata({ params }: { params: { templateId: string } }): Promise<Metadata> {
-  const template = templates.find(t => t.slug === params.templateId);
+  const allTemplates = await getTemplates();
+  const template = allTemplates.find(t => t.slug === params.templateId);
 
   if (!template) {
     return {
@@ -44,14 +47,15 @@ export async function generateMetadata({ params }: { params: { templateId: strin
 }
 
 
-export default function TemplatePage({ params }: { params: { category: string, templateId: string } }) {
-  const template = templates.find(t => t.slug === params.templateId);
+export default async function TemplatePage({ params }: { params: { category: string, templateId: string } }) {
+  const allTemplates = await getTemplates();
+  const template = allTemplates.find(t => t.slug === params.templateId);
 
   if (!template) {
     notFound();
   }
 
-  const relatedTemplates = templates
+  const relatedTemplates = allTemplates
     .filter(t => t.category === template.category && t.id !== template.id)
     .slice(0, 6);
   

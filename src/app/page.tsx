@@ -1,15 +1,35 @@
-"use client";
 
+"use client";
+import { useEffect, useState } from 'react';
 import CategorySidebar from '@/components/category-sidebar';
 import TemplateGrid from '@/components/template-grid';
-import { categories, templates } from '@/lib/data';
-import { useState } from 'react';
+import { categories } from '@/lib/data';
 import type { Template } from '@/lib/types';
 import TemplateFilters from '@/components/template-filters';
 import MobileCategoryNav from '@/components/mobile-category-nav';
+import { getTemplates } from '@/services/templateService';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function Home() {
-  const [filteredTemplates, setFilteredTemplates] = useState<Template[]>(templates);
+  const [allTemplates, setAllTemplates] = useState<Template[]>([]);
+  const [filteredTemplates, setFilteredTemplates] = useState<Template[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchTemplates = async () => {
+      try {
+        const templatesFromDb = await getTemplates();
+        setAllTemplates(templatesFromDb);
+        setFilteredTemplates(templatesFromDb);
+      } catch (error) {
+        console.error("Failed to fetch templates:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchTemplates();
+  }, []);
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -30,10 +50,21 @@ export default function Home() {
               <MobileCategoryNav categories={categories} />
           </div>
           <TemplateFilters
-            templates={templates}
+            templates={allTemplates}
             onFilterChange={setFilteredTemplates}
           />
-          <TemplateGrid templates={filteredTemplates} />
+          {isLoading ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+              {Array.from({ length: 12 }).map((_, i) => (
+                <div key={i} className="space-y-2">
+                  <Skeleton className="h-[400px] w-full" />
+                  <Skeleton className="h-4 w-3/4 mx-auto" />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <TemplateGrid templates={filteredTemplates} />
+          )}
         </main>
       </div>
 

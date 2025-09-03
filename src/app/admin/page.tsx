@@ -5,7 +5,6 @@ import { useAuth } from "./auth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { categories } from "@/lib/data";
@@ -15,17 +14,19 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
+import { addTemplate } from "@/services/templateService";
 
 
 const formSchema = z.object({
     title: z.string().min(1, "Title is required"),
     description: z.string().min(1, "Description is required"),
     category: z.string().min(1, "Category is required"),
-    type: z.string().min(1, "Type is required"),
+    type: z.enum(['Docs', 'Sheets', 'Slides']),
     tags: z.string().optional(),
-    imageUrl: z.string().url("Please enter a valid URL"),
+    coverUrl: z.string().url("Please enter a valid URL"),
     gdocUrl: z.string().url("Please enter a valid Google Doc URL"),
-    wordFile: z.any().optional(),
+    price: z.coerce.number().min(0).default(0),
+    // wordFile is not handled in this version
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -41,10 +42,11 @@ export default function AdminPage() {
         title: "",
         description: "",
         category: "",
-        type: "",
+        type: "Docs",
         tags: "",
-        imageUrl: "",
+        coverUrl: "",
         gdocUrl: "",
+        price: 0,
     }
   });
 
@@ -53,13 +55,27 @@ export default function AdminPage() {
     router.push('/admin/login');
   }
 
-  const onSubmit = (data: FormData) => {
-    console.log(data);
-    toast({
-        title: "Template Uploaded!",
-        description: `The template "${data.title}" has been successfully submitted.`,
-    });
-    form.reset();
+  const onSubmit = async (data: FormData) => {
+    const templateData = {
+        ...data,
+        tags: data.tags ? data.tags.split(',').map(tag => tag.trim()) : [],
+    };
+    
+    try {
+        await addTemplate(templateData);
+        toast({
+            title: "Template Uploaded!",
+            description: `The template "${data.title}" has been successfully saved.`,
+        });
+        form.reset();
+    } catch (error) {
+        console.error(error);
+        toast({
+            variant: "destructive",
+            title: "Upload Failed",
+            description: "There was an error saving the template. Please try again.",
+        });
+    }
   }
 
   return (
@@ -158,9 +174,9 @@ export default function AdminPage() {
                 name="tags"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Tags</FormLabel>
+                    <FormLabel>Tags (comma-separated)</FormLabel>
                     <FormControl>
-                      <Input placeholder="e.g., resume, modern, professional (comma-separated)" {...field} />
+                      <Input placeholder="e.g., resume, modern, professional" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -170,7 +186,7 @@ export default function AdminPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <FormField
                     control={form.control}
-                    name="imageUrl"
+                    name="coverUrl"
                     render={({ field }) => (
                     <FormItem>
                         <FormLabel>Cover Image URL</FormLabel>
@@ -195,22 +211,19 @@ export default function AdminPage() {
                     )}
                 />
             </div>
-
-            <FormField
+             <FormField
                 control={form.control}
-                name="wordFile"
+                name="price"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Microsoft Word File</FormLabel>
-                     <FormControl>
-                        <Input type="file" {...form.register('wordFile')} />
+                    <FormLabel>Price</FormLabel>
+                    <FormControl>
+                      <Input type="number" placeholder="Enter 0 for free" {...field} />
                     </FormControl>
-                    <p className="text-sm text-muted-foreground pt-1">Upload the .docx file for users to download.</p>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-
               <Button type="submit">Upload Template</Button>
             </form>
           </Form>
