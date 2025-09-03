@@ -11,6 +11,11 @@ export type Template = {
   price: number;
   category: string;
   type: 'Docs' | 'Slides' | 'Sheets';
+  createdAt?: any;
+};
+
+export type NewTemplateData = Omit<Template, 'id' | 'slug'> & {
+    slug?: string;
 };
 
 export type Category = {

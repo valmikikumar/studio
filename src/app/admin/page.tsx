@@ -15,6 +15,7 @@ import { z } from "zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { addTemplate } from "@/services/templateService";
+import type { NewTemplateData } from "@/lib/types";
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
 
@@ -61,7 +62,7 @@ export default function AdminPage() {
 
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
-    const templateData = {
+    const templateData: NewTemplateData = {
         ...data,
         tags: data.tags ? data.tags.split(',').map(tag => tag.trim()) : [],
     };
@@ -134,7 +135,7 @@ export default function AdminPage() {
                     render={({ field }) => (
                         <FormItem>
                             <FormLabel>Category</FormLabel>
-                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                                 <FormControl>
                                 <SelectTrigger>
                                     <SelectValue placeholder="Select a category" />
@@ -158,7 +159,7 @@ export default function AdminPage() {
                     render={({ field }) => (
                         <FormItem>
                             <FormLabel>Template Type</FormLabel>
-                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                                 <FormControl>
                                 <SelectTrigger>
                                     <SelectValue placeholder="Select a type" />

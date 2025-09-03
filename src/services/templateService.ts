@@ -1,10 +1,7 @@
 
 import { db } from '@/lib/firebase';
-import { collection, addDoc, getDocs, serverTimestamp, query, where } from 'firebase/firestore';
-import type { Template } from '@/lib/types';
-
-// A type for the new template data coming from the form, excluding server-generated fields
-export type NewTemplateData = Omit<Template, 'id' | 'slug'>;
+import { collection, addDoc, getDocs, serverTimestamp, query, where, orderBy } from 'firebase/firestore';
+import type { Template, NewTemplateData } from '@/lib/types';
 
 const generateSlug = (title: string, type: 'Docs' | 'Slides' | 'Sheets') => {
     const typeSlug = type.toLowerCase();
@@ -15,9 +12,10 @@ const generateSlug = (title: string, type: 'Docs' | 'Slides' | 'Sheets') => {
 // Function to add a new template to Firestore
 export async function addTemplate(templateData: NewTemplateData): Promise<string> {
   try {
+    const slug = generateSlug(templateData.title, templateData.type);
     const docRef = await addDoc(collection(db, 'templates'), {
       ...templateData,
-      slug: generateSlug(templateData.title, templateData.type),
+      slug: slug,
       createdAt: serverTimestamp(), // Add a timestamp
     });
     return docRef.id;
@@ -31,11 +29,13 @@ export async function addTemplate(templateData: NewTemplateData): Promise<string
 export async function getTemplates(category?: string): Promise<Template[]> {
   try {
     let q;
+    const templatesCollection = collection(db, "templates");
+
     if (category) {
         const categoryName = category.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-        q = query(collection(db, "templates"), where("category", "==", categoryName));
+        q = query(templatesCollection, where("category", "==", categoryName), orderBy("createdAt", "desc"));
     } else {
-        q = collection(db, "templates");
+        q = query(templatesCollection, orderBy("createdAt", "desc"));
     }
     const querySnapshot = await getDocs(q);
     const templates: Template[] = [];
@@ -53,8 +53,7 @@ export async function getTemplates(category?: string): Promise<Template[]> {
         price: data.price || 0,
         category: data.category,
         type: data.type,
-        // Even if not used, acknowledging all fields from the DB is safer
-        // createdAt: data.createdAt, 
+        createdAt: data.createdAt, 
       });
     });
     return templates;
