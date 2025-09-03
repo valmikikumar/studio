@@ -15,31 +15,12 @@ import {
 import GooDocsLogo from '@/components/layout/GooDocsLogo';
 import { Home, Upload, Users, TrendingUp } from 'lucide-react';
 import Link from 'next/link';
-import { useAuth } from './auth';
-import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
 
 export default function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const { isAuthenticated, isLoading } = useAuth();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (!isLoading && !isAuthenticated) {
-      router.push('/admin/login');
-    }
-  }, [isAuthenticated, isLoading, router]);
-
-  if (isLoading || !isAuthenticated) {
-     return (
-      <div className="flex h-screen items-center justify-center">
-        <p>Loading...</p>
-      </div>
-    );
-  }
 
   return (
     <SidebarProvider>

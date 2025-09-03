@@ -9,9 +9,17 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { categories } from "@/lib/data";
+import { useRouter } from "next/navigation";
 
 export default function AdminPage() {
   const { logout } = useAuth();
+  const router = useRouter();
+
+  const handleLogout = () => {
+    logout();
+    router.push('/admin/login');
+  }
+
   return (
     <div className="p-4 sm:p-6 lg:p-8">
       <Card>
@@ -20,7 +28,7 @@ export default function AdminPage() {
                 <CardTitle>Upload New Template</CardTitle>
                 <CardDescription>Fill out the form below to add a new template to the collection.</CardDescription>
             </div>
-            <Button onClick={logout} variant="outline">Logout</Button>
+            <Button onClick={handleLogout} variant="outline">Logout</Button>
         </CardHeader>
         <CardContent>
           <form className="space-y-6">

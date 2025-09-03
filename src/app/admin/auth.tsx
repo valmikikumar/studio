@@ -2,7 +2,8 @@
 'use client';
 
 import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import AdminLayout from './layout';
 
 interface AuthContextType {
   isAuthenticated: boolean;
@@ -19,20 +20,19 @@ const correctPassword = '@valmikI123';
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-  const router = useRouter();
-
+  
+  // This effect runs once on mount to check session storage.
   useEffect(() => {
-    const checkAuth = () => {
-      try {
-        const storedAuth = sessionStorage.getItem('isAdminAuthenticated');
-        setIsAuthenticated(storedAuth === 'true');
-      } catch (error) {
-        // sessionStorage is not available
-      } finally {
-        setIsLoading(false);
+    try {
+      const storedAuth = sessionStorage.getItem('isAdminAuthenticated');
+      if (storedAuth === 'true') {
+        setIsAuthenticated(true);
       }
-    };
-    checkAuth();
+    } catch (error) {
+      // sessionStorage is not available on server, ignore
+    } finally {
+        setIsLoading(false);
+    }
   }, []);
 
   const login = async (email?: string, password?: string): Promise<boolean> => {
@@ -40,7 +40,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       try {
         sessionStorage.setItem('isAdminAuthenticated', 'true');
       } catch (e) {
-        // ignore
+        // ignore for SSR
       }
       setIsAuthenticated(true);
       return true;
@@ -52,10 +52,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     try {
       sessionStorage.removeItem('isAdminAuthenticated');
     } catch(e) {
-        // ignore
+        // ignore for SSR
     }
     setIsAuthenticated(false);
-    router.push('/admin/login');
   };
 
   return (
@@ -73,11 +72,37 @@ export const useAuth = (): AuthContextType => {
   return context;
 };
 
-// Wrap the layout in the provider
+// This component handles the protective logic for admin routes.
 export function AuthLayout({ children }: { children: ReactNode }) {
-    return (
-        <AuthProvider>
-            {children}
-        </AuthProvider>
-    )
+    const { isAuthenticated, isLoading } = useAuth();
+    const router = useRouter();
+    const pathname = usePathname();
+    const isLoginPage = pathname === '/admin/login';
+
+    useEffect(() => {
+        if (!isLoading && !isAuthenticated && !isLoginPage) {
+            router.push('/admin/login');
+        }
+        if (!isLoading && isAuthenticated && isLoginPage) {
+            router.push('/admin');
+        }
+    }, [isAuthenticated, isLoading, router, pathname, isLoginPage]);
+
+    if (isLoading) {
+        return (
+          <div className="flex h-screen items-center justify-center">
+            <p>Loading...</p>
+          </div>
+        );
+    }
+
+    if (isLoginPage) {
+        return <>{children}</>;
+    }
+
+    if (!isAuthenticated) {
+        return null; // or a loading spinner
+    }
+
+    return <AdminLayout>{children}</AdminLayout>;
 }
