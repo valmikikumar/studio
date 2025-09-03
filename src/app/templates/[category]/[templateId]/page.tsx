@@ -56,6 +56,11 @@ export default function TemplatePage({ params }: { params: { category: string, t
     .slice(0, 6);
   
   const hint = template.tags.slice(0, 2).join(' ');
+  const creationDate = new Date().toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -89,7 +94,7 @@ export default function TemplatePage({ params }: { params: { category: string, t
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li className="flex items-center gap-3">
                 <Calendar className="w-4 h-4 text-gray-500" />
-                <span>Created: April 29, 2024</span>
+                <span>Created: {creationDate}</span>
               </li>
               <li className="flex items-center gap-3">
                 <FileText className="w-4 h-4 text-gray-500" />
