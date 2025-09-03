@@ -1,3 +1,7 @@
+
+import {
+  Accordion,
+} from '@/components/ui/accordion';
 import {
   Sidebar,
   SidebarContent,
@@ -30,32 +34,34 @@ export default function AdminLayout({
           </div>
         </SidebarHeader>
         <SidebarContent>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton href="/admin" asChild>
-                <Link href="/admin">
-                  <Upload />
-                  <span>Upload Template</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton href="/admin/users" asChild>
-                <Link href="/admin/users">
-                  <Users />
-                  <span>Users</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-             <SidebarMenuItem>
-              <SidebarMenuButton href="/" asChild>
-                <Link href="/">
-                  <Home />
-                  <span>Back to Site</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
+          <Accordion type="single" collapsible className="w-full">
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton href="/admin" asChild>
+                  <Link href="/admin">
+                    <Upload />
+                    <span>Upload Template</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton href="/admin/users" asChild>
+                  <Link href="/admin/users">
+                    <Users />
+                    <span>Users</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton href="/" asChild>
+                  <Link href="/">
+                    <Home />
+                    <span>Back to Site</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </Accordion>
         </SidebarContent>
       </Sidebar>
       <SidebarInset>{children}</SidebarInset>
