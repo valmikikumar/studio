@@ -1,5 +1,7 @@
+
 "use client";
 
+import { useAuth } from "./auth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -9,12 +11,16 @@ import { Textarea } from "@/components/ui/textarea";
 import { categories } from "@/lib/data";
 
 export default function AdminPage() {
+  const { logout } = useAuth();
   return (
     <div className="p-4 sm:p-6 lg:p-8">
       <Card>
-        <CardHeader>
-          <CardTitle>Upload New Template</CardTitle>
-          <CardDescription>Fill out the form below to add a new template to the collection.</CardDescription>
+        <CardHeader className="flex flex-row items-center justify-between">
+            <div>
+                <CardTitle>Upload New Template</CardTitle>
+                <CardDescription>Fill out the form below to add a new template to the collection.</CardDescription>
+            </div>
+            <Button onClick={logout} variant="outline">Logout</Button>
         </CardHeader>
         <CardContent>
           <form className="space-y-6">
