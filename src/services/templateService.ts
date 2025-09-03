@@ -30,11 +30,12 @@ export async function addTemplate(templateData: NewTemplateData): Promise<string
 // Function to get all templates from Firestore
 export async function getTemplates(category?: string): Promise<Template[]> {
   try {
-    let q = collection(db, "templates");
+    let q;
     if (category) {
         const categoryName = category.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-        // This is a simple implementation. For sub-categories you might need a more complex query.
         q = query(collection(db, "templates"), where("category", "==", categoryName));
+    } else {
+        q = collection(db, "templates");
     }
     const querySnapshot = await getDocs(q);
     const templates: Template[] = [];
@@ -52,6 +53,8 @@ export async function getTemplates(category?: string): Promise<Template[]> {
         price: data.price || 0,
         category: data.category,
         type: data.type,
+        // Even if not used, acknowledging all fields from the DB is safer
+        // createdAt: data.createdAt, 
       });
     });
     return templates;
