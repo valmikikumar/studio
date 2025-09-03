@@ -32,7 +32,7 @@ export default function CategoryPage() {
         <p className="text-muted-foreground max-w-4xl mx-auto md:mx-0">
             Plan your perfect day without the stress. Our ultimate wedding planning checklist, available for Google Sheets and Docs, helps you track every task from "I do" to the honeymoon.
         </p>
-      </section_>
+      </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
         <aside className="hidden lg:block lg:col-span-1">

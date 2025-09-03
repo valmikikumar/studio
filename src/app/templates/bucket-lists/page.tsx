@@ -71,7 +71,7 @@ export default function CategoryPage() {
                         <AccordionTrigger className="text-lg font-bold">Are these templates printable?</AccordionTrigger>
                         <AccordionContent className="text-muted-foreground">
                             Absolutely. Our bucket list templates are designed to be printed. You can post your list on your wall or keep it in a journal as a constant source of inspiration and a reminder of your goals.
-                        AccordionContent>
+                        </AccordionContent>
                     </AccordionItem>
                     <AccordionItem value="item-3">
                         <AccordionTrigger className="text-lg font-bold">Can I share my bucket list with friends or family?</AccordionTrigger>
