@@ -1,8 +1,5 @@
 
 import {
-  Accordion,
-} from '@/components/ui/accordion';
-import {
   Sidebar,
   SidebarContent,
   SidebarHeader,
@@ -34,7 +31,6 @@ export default function AdminLayout({
           </div>
         </SidebarHeader>
         <SidebarContent>
-          <Accordion type="single" collapsible className="w-full">
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/admin" asChild>
@@ -61,7 +57,6 @@ export default function AdminLayout({
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
-          </Accordion>
         </SidebarContent>
       </Sidebar>
       <SidebarInset>{children}</SidebarInset>
