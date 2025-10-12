@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { MoreVertical, Search } from "lucide-react";
+import { Menu, Search } from "lucide-react";
 import CategorySidebar from "../category-sidebar";
 import { categories } from "@/lib/data";
 import GooDocsLogo from "./GooDocsLogo";
@@ -42,15 +42,21 @@ export default function Header() {
         {/* Mobile Header */}
         <div className="md:hidden">
           <div className="flex h-16 items-center justify-between">
+            <div className="w-8"></div>
+            <div className="flex flex-1 items-center justify-center">
+                 <Link href="/" className="flex items-center space-x-2">
+                    <GooDocsLogo />
+                  </Link>
+            </div>
              <Sheet>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="-ml-2">
-                  <MoreVertical className="h-6 w-6" />
+                <Button variant="ghost" size="icon" className="-mr-2">
+                  <Menu className="h-6 w-6" />
                   <span className="sr-only">Toggle Menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="pr-0 pt-10">
-                 <SheetHeader>
+              <SheetContent side="right" className="pr-0 pt-10">
+                 <SheetHeader className="px-4">
                     <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
                 </SheetHeader>
                 <Link
@@ -71,12 +77,6 @@ export default function Header() {
                 </div>
               </SheetContent>
             </Sheet>
-            <div className="flex flex-1 items-center justify-center">
-                 <Link href="/" className="flex items-center space-x-2">
-                    <GooDocsLogo />
-                  </Link>
-              </div>
-               <div className="w-8"></div>
           </div>
           <div className="flex h-16 items-center border-t">
               <div className="flex-1">
