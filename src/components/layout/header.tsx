@@ -6,13 +6,23 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, Search } from "lucide-react";
+import { MoreVertical, Search } from "lucide-react";
 import CategorySidebar from "../category-sidebar";
 import { categories } from "@/lib/data";
 import GooDocsLogo from "./GooDocsLogo";
 import { useRouter } from 'next/navigation';
 import TopBar from './top-bar';
 import MegaMenu from './mega-menu';
+import { Separator } from '../ui/separator';
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
+} from "@/components/ui/navigation-menu";
 
 export default function Header() {
   const router = useRouter();
@@ -34,13 +44,13 @@ export default function Header() {
           <div className="flex h-16 items-center justify-between">
              <Sheet>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="-ml-3">
-                  <Menu className="h-6 w-6" />
+                <Button variant="ghost" size="icon" className="-ml-2">
+                  <MoreVertical className="h-6 w-6" />
                   <span className="sr-only">Toggle Menu</span>
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="pr-0 pt-10">
-                <SheetHeader>
+                 <SheetHeader>
                     <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
                 </SheetHeader>
                 <Link
@@ -49,22 +59,26 @@ export default function Header() {
                 >
                   <GooDocsLogo />
                 </Link>
+                <div className="px-4 mb-4">
+                    <div className="flex flex-col space-y-2">
+                        <Button variant="outline">Log in</Button>
+                        <Button>Sign up</Button>
+                    </div>
+                </div>
+                <Separator className='my-4' />
                 <div className="px-4">
                   <CategorySidebar categories={categories} />
                 </div>
               </SheetContent>
             </Sheet>
-            <div className="flex items-center space-x-2">
-              <Button variant="ghost" size="sm">Log in</Button>
-              <Button size="sm">Sign up</Button>
-            </div>
-          </div>
-          <div className="flex h-16 items-center border-t">
-              <div className="mr-6">
+            <div className="flex flex-1 items-center justify-center">
                  <Link href="/" className="flex items-center space-x-2">
                     <GooDocsLogo />
                   </Link>
               </div>
+               <div className="w-8"></div>
+          </div>
+          <div className="flex h-16 items-center border-t">
               <div className="flex-1">
                 <form onSubmit={handleSearchSubmit}>
                   <div className="relative">
@@ -91,7 +105,7 @@ export default function Header() {
           </div>
 
           <div className="flex flex-1 items-center justify-between">
-            <MegaMenu />
+             <MegaMenu />
             <div className="w-full max-w-sm">
               <form onSubmit={handleSearchSubmit}>
                 <div className="relative">
