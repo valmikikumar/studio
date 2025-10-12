@@ -42,6 +42,7 @@ export default async function CategoryPage() {
         pageTitle="Free Business Card Templates for Google Docs"
         pageDescription="Make a memorable first impression with our professionally designed business card templates for Google Docs. Whether you're a freelancer, a small business owner, or a corporate professional, our free, customizable templates will help you create a card that truly represents your brand."
         templates={categoryTemplates}
+        faqItems={faqItems}
     >
         <div>
           <h2 className="text-3xl font-bold mb-4">The Power of a Professional Business Card</h2>
@@ -77,37 +78,6 @@ export default async function CategoryPage() {
               The intuitive nature of Google Docs means you can experiment with different layouts, add QR codes to link to your portfolio or website, and even collaborate with a colleague on the design in real-time. Once your masterpiece is complete, you can download it as a high-resolution, print-ready PDF. Our templates are formatted to standard business card sizes, ensuring a perfect print every time, whether you're printing at home or using a professional service.
             </p>
           </div>
-        </div>
-         <div className="mt-16">
-            <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
-            <div className="max-w-4xl mx-auto">
-                <div className="space-y-4">
-                    <div>
-                        <h4 className="font-bold text-lg mb-2">How do I use these business card templates?</h4>
-                        <p className="text-muted-foreground">
-                            It's simple! Browse our collection, click on your favorite design, and choose "File" > "Make a copy" in Google Docs. The template is now yours to edit in your personal Google Drive.
-                        </p>
-                    </div>
-                    <div>
-                        <h4 className="font-bold text-lg mb-2">Can I add my own logo?</h4>
-                        <p className="text-muted-foreground">
-                            Absolutely. All our templates are designed for easy customization. You can insert your logo, change text, and adjust colors to perfectly align with your brand identity.
-                        </p>
-                    </div>
-                    <div>
-                        <h4 className="font-bold text-lg mb-2">Are the templates set up for professional printing?</h4>
-                        <p className="text-muted-foreground">
-                            Yes, our templates are designed using standard business card dimensions and are suitable for professional printing. We recommend exporting your final design as a PDF for the best quality. Always check with your printer for any specific requirements like bleed or crop marks.
-                        </p>
-                    </div>
-                    <div>
-                        <h4 className="font-bold text-lg mb-2">Can I create a double-sided business card?</h4>
-                        <p className="text-muted-foreground">
-                            Yes. Many of our templates include designs for both the front and back of the card. If a template is single-sided, you can easily duplicate the page in Google Docs to create a corresponding back design.
-                        </p>
-                    </div>
-                </div>
-            </div>
         </div>
     </CategoryPageLayout>
   );
