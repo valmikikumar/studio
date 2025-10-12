@@ -1,39 +1,48 @@
 
-import CategorySidebar from '@/components/category-sidebar';
-import TemplateGrid from '@/components/template-grid';
-import { categories, templates } from '@/lib/data';
 import { notFound } from 'next/navigation';
+import CategoryPageLayout from '@/components/category-page-layout';
+import { getTemplates } from '@/services/templateService';
+import type { Metadata } from 'next';
 
-export default function CategoryPage() {
+export const metadata: Metadata = {
+    title: 'Free Business Card Templates for Google Docs',
+    description: 'Make a memorable first impression with our professionally designed business card templates for Google Docs. Whether you\'re a freelancer, a small business owner, or a corporate professional, our free, customizable templates will help you create a card that truly represents your brand.',
+};
+
+export default async function CategoryPage() {
   const categoryName = 'Business Cards';
-  const category = categories.find(c => c.name.toLowerCase() === categoryName.toLowerCase());
+  const categoryTemplates = await getTemplates(categoryName.toLowerCase().replace(/ /g, '-'));
 
-  if (!category) {
+  if (!categoryTemplates) {
     notFound();
   }
-
-  const categoryTemplates = templates.filter(t => t.category.toLowerCase() === categoryName.toLowerCase());
+  
+  const faqItems = [
+      {
+          question: "How do I use these business card templates?",
+          answer: "It's simple! Browse our collection, click on your favorite design, and choose \"File\" > \"Make a copy\" in Google Docs. The template is now yours to edit in your personal Google Drive."
+      },
+      {
+          question: "Can I add my own logo?",
+          answer: "Absolutely. All our templates are designed for easy customization. You can insert your logo, change text, and adjust colors to perfectly align with your brand identity."
+      },
+      {
+          question: "Are the templates set up for professional printing?",
+          answer: "Yes, our templates are designed using standard business card dimensions and are suitable for professional printing. We recommend exporting your final design as a PDF for the best quality. Always check with your printer for any specific requirements like bleed or crop marks."
+      },
+      {
+          question: "Can I create a double-sided business card?",
+          answer: "Yes. Many of our templates include designs for both the front and back of the card. If a template is single-sided, you can easily duplicate the page in Google Docs to create a corresponding back design."
+      }
+  ];
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <section className="mb-8 text-center md:text-left">
-        <h1 className="text-4xl font-bold mb-2">Free Business Card Templates for Google Docs</h1>
-        <p className="text-muted-foreground max-w-4xl mx-auto md:mx-0">
-            Make a memorable first impression with our professionally designed business card templates for Google Docs. Whether you're a freelancer, a small business owner, or a corporate professional, our free, customizable templates will help you create a card that truly represents your brand.
-        </p>
-      </section>
-
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-        <aside className="hidden lg:block lg:col-span-1">
-          <CategorySidebar categories={categories} />
-        </aside>
-
-        <main className="lg:col-span-4">
-          <TemplateGrid templates={categoryTemplates} />
-        </main>
-      </div>
-
-      <section className="mt-16 text-left space-y-12">
+    <CategoryPageLayout
+        categoryName={categoryName}
+        pageTitle="Free Business Card Templates for Google Docs"
+        pageDescription="Make a memorable first impression with our professionally designed business card templates for Google Docs. Whether you're a freelancer, a small business owner, or a corporate professional, our free, customizable templates will help you create a card that truly represents your brand."
+        templates={categoryTemplates}
+    >
         <div>
           <h2 className="text-3xl font-bold mb-4">The Power of a Professional Business Card</h2>
           <div className="space-y-4 text-muted-foreground">
@@ -69,8 +78,7 @@ export default function CategoryPage() {
             </p>
           </div>
         </div>
-
-        <div className="mt-16">
+         <div className="mt-16">
             <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
             <div className="max-w-4xl mx-auto">
                 <div className="space-y-4">
@@ -101,7 +109,6 @@ export default function CategoryPage() {
                 </div>
             </div>
         </div>
-      </section>
-    </div>
+    </CategoryPageLayout>
   );
 }

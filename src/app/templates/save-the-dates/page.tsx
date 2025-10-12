@@ -1,15 +1,8 @@
 
-import CategorySidebar from '@/components/category-sidebar';
-import TemplateGrid from '@/components/template-grid';
-import { categories, templates } from '@/lib/data';
 import { notFound } from 'next/navigation';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import type { Metadata } from 'next';
+import CategoryPageLayout from '@/components/category-page-layout';
+import { getTemplates } from '@/services/templateService';
 
 export const metadata: Metadata = {
     title: 'Free Save the Date Templates for Google Docs - Printable',
@@ -17,34 +10,37 @@ export const metadata: Metadata = {
 };
 
 
-export default function CategoryPage() {
+export default async function CategoryPage() {
   const categoryName = 'Save the Dates';
-  const categoryTemplates = templates.filter(t => t.category.toLowerCase() === categoryName.toLowerCase());
+  const categoryTemplates = await getTemplates(categoryName.toLowerCase().replace(/ /g, '-'));
 
-  if (!categoryTemplates || categoryTemplates.length === 0) {
+  if (!categoryTemplates) {
     notFound();
   }
+  
+  const faqItems = [
+    {
+      question: "When should we send out Save the Dates?",
+      answer: "You should send out Save the Dates about 6 to 8 months before your wedding. If you're having a destination wedding or getting married on a holiday weekend, it's best to send them 9 to 12 months in advance to give guests extra time to plan."
+    },
+    {
+      question: "Who should receive a Save the Date?",
+      answer: "Everyone you plan on inviting to the wedding should receive a Save the Date. It's important to remember that if someone receives a Save the Date, they must also receive a formal wedding invitation later on."
+    },
+    {
+      question: "How do I add our photo to a template?",
+      answer: "It's easy. Our photo-based templates have a placeholder image. Just click it, select \"Replace image\" from the toolbar, and upload your favorite engagement picture from your computer."
+    }
+  ];
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <section className="mb-8 text-center md:text-left">
-        <h1 className="text-4xl font-bold mb-2">Free Save the Date Templates</h1>
-        <p className="text-muted-foreground max-w-4xl mx-auto md:mx-0">
-            Let your guests know a celebration is on the way! Our free, easy-to-edit Save the Date templates for Google Docs are the perfect way to announce your big day in style.
-        </p>
-      </section>
-
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-        <aside className="hidden lg:block lg:col-span-1">
-          <CategorySidebar categories={categories} />
-        </aside>
-
-        <main className="lg:col-span-4">
-          <TemplateGrid templates={categoryTemplates} />
-        </main>
-      </div>
-
-       <section className="mt-16 text-left space-y-12">
+    <CategoryPageLayout
+        categoryName={categoryName}
+        pageTitle="Free Save the Date Templates"
+        pageDescription="Let your guests know a celebration is on the way! Our free, easy-to-edit Save the Date templates for Google Docs are the perfect way to announce your big day in style."
+        templates={categoryTemplates}
+        faqItems={faqItems}
+    >
         <div>
           <h2 className="text-3xl font-bold mb-4">Give Your Guests a Heads-Up</h2>
           <div className="space-y-4 text-muted-foreground">
@@ -56,33 +52,6 @@ export default function CategoryPage() {
             </p>
           </div>
         </div>
-
-        <div className="mt-16">
-            <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
-            <div className="max-w-4xl mx-auto">
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger className="text-lg font-bold">When should we send out Save the Dates?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            You should send out Save the Dates about 6 to 8 months before your wedding. If you're having a destination wedding or getting married on a holiday weekend, it's best to send them 9 to 12 months in advance to give guests extra time to plan.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger className="text-lg font-bold">Who should receive a Save the Date?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            Everyone you plan on inviting to the wedding should receive a Save the Date. It's important to remember that if someone receives a Save the Date, they must also receive a formal wedding invitation later on.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger className="text-lg font-bold">How do I add our photo to a template?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            It's easy. Our photo-based templates have a placeholder image. Just click it, select "Replace image" from the toolbar, and upload your favorite engagement picture from your computer.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
-            </div>
-        </div>
-      </section>
-    </div>
+    </CategoryPageLayout>
   );
 }

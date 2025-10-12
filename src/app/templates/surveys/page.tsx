@@ -1,15 +1,8 @@
 
-import CategorySidebar from '@/components/category-sidebar';
-import TemplateGrid from '@/components/template-grid';
-import { categories, templates } from '@/lib/data';
 import { notFound } from 'next/navigation';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import type { Metadata } from 'next';
+import CategoryPageLayout from '@/components/category-page-layout';
+import { getTemplates } from '@/services/templateService';
 
 export const metadata: Metadata = {
     title: 'Free Survey Templates for Google Docs & Forms - Customer Feedback & More',
@@ -17,34 +10,37 @@ export const metadata: Metadata = {
 };
 
 
-export default function CategoryPage() {
+export default async function CategoryPage() {
   const categoryName = 'Surveys';
-  const categoryTemplates = templates.filter(t => t.category.toLowerCase() === categoryName.toLowerCase());
+  const categoryTemplates = await getTemplates(categoryName.toLowerCase());
 
-  if (!categoryTemplates || categoryTemplates.length === 0) {
+  if (!categoryTemplates) {
     notFound();
   }
 
+  const faqItems = [
+    {
+      question: "Should I use Google Docs or Google Forms for my survey?",
+      answer: "For collecting and analyzing data, Google Forms is almost always the better choice. It creates an interactive web form for users to fill out, and it automatically compiles all responses into a Google Sheet for easy analysis. Our Google Docs templates are best used as a planning tool to draft your questions and structure before building the survey in Google Forms."
+    },
+    {
+      question: "Can I customize the questions in the templates?",
+      answer: "Absolutely. The questions in our templates are just suggestions. You should edit, add, or remove questions to perfectly match the specific information you are trying to gather."
+    },
+    {
+      question: "How can I increase my survey response rate?",
+      answer: "To get more responses, keep your survey as short and focused as possible. Start with an introduction that explains the purpose and how long it will take. Make sure questions are clear and easy to answer. Offering a small incentive, like a discount or entry into a giveaway, can also significantly boost participation."
+    }
+  ];
+
   return (
-    <div className="container mx-auto px-4 py-8">
-      <section className="mb-8 text-center md:text-left">
-        <h1 className="text-4xl font-bold mb-2">Free Survey Templates for Google Docs & Forms</h1>
-        <p className="text-muted-foreground max-w-4xl mx-auto md:mx-0">
-            Make data-driven decisions. Our free survey templates provide a structured way to collect feedback, conduct research, and understand your audience.
-        </p>
-      </section>
-
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-        <aside className="hidden lg:block lg:col-span-1">
-          <CategorySidebar categories={categories} />
-        </aside>
-
-        <main className="lg:col-span-4">
-          <TemplateGrid templates={categoryTemplates} />
-        </main>
-      </div>
-
-       <section className="mt-16 text-left space-y-12">
+    <CategoryPageLayout
+        categoryName={categoryName}
+        pageTitle="Free Survey Templates for Google Docs & Forms"
+        pageDescription="Make data-driven decisions. Our free survey templates provide a structured way to collect feedback, conduct research, and understand your audience."
+        templates={categoryTemplates}
+        faqItems={faqItems}
+    >
         <div>
           <h2 className="text-3xl font-bold mb-4">Uncovering Insights with Effective Surveys</h2>
           <div className="space-y-4 text-muted-foreground">
@@ -56,33 +52,6 @@ export default function CategoryPage() {
             </p>
           </div>
         </div>
-
-        <div className="mt-16">
-            <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
-            <div className="max-w-4xl mx-auto">
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger className="text-lg font-bold">Should I use Google Docs or Google Forms for my survey?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            For collecting and analyzing data, Google Forms is almost always the better choice. It creates an interactive web form for users to fill out, and it automatically compiles all responses into a Google Sheet for easy analysis. Our Google Docs templates are best used as a planning tool to draft your questions and structure before building the survey in Google Forms.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger className="text-lg font-bold">Can I customize the questions in the templates?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            Absolutely. The questions in our templates are just suggestions. You should edit, add, or remove questions to perfectly match the specific information you are trying to gather.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger className="text-lg font-bold">How can I increase my survey response rate?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            To get more responses, keep your survey as short and focused as possible. Start with an introduction that explains the purpose and how long it will take. Make sure questions are clear and easy to answer. Offering a small incentive, like a discount or entry into a giveaway, can also significantly boost participation.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
-            </div>
-        </div>
-      </section>
-    </div>
+    </CategoryPageLayout>
   );
 }

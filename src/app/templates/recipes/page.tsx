@@ -1,58 +1,49 @@
 
-import CategorySidebar from '@/components/category-sidebar';
-import TemplateGrid from '@/components/template-grid';
-import { categories, templates } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import CategoryPageLayout from '@/components/category-page-layout';
+import { getTemplates } from '@/services/templateService';
 
 export const metadata: Metadata = {
   title: 'Free Recipe Templates for Google Docs - Printable & Editable',
   description: 'Organize your favorite recipes with our beautiful, free Google Docs recipe templates. Easy to edit, print, and share. Create your personal cookbook today!',
 };
 
-export default function CategoryPage() {
+export default async function CategoryPage() {
   const categoryName = 'Recipes';
-  const category = categories.find(c => c.name.toLowerCase() === categoryName.toLowerCase());
+  const categoryTemplates = await getTemplates(categoryName.toLowerCase());
 
-  if (!category) {
-    // Let's check subcategories
-     for (const mainCategory of categories) {
-      const subCategory = mainCategory.children?.find(c => c.name.toLowerCase() === categoryName.toLowerCase());
-      if (subCategory) {
-        break;
-      }
-    }
-    if(!category) notFound();
+  if (!categoryTemplates) {
+    notFound();
   }
 
-  const categoryTemplates = templates.filter(t => t.category.toLowerCase() === categoryName.toLowerCase());
+  const faqItems = [
+    {
+      question: "How do I access and use these recipe templates?",
+      answer: "It’s simple! Just browse our collection, click on the recipe template you like, and it will open in Google Docs. From there, select \"File\" > \"Make a copy\" to save it to your personal Google Drive, where you can start adding your own recipes."
+    },
+    {
+      question: "Can I add my own photos to the recipe templates?",
+      answer: "Absolutely! We encourage it. All our templates are fully customizable. You can easily insert your own food photos to make your recipes look delicious and personal. Just click to replace the placeholder images."
+    },
+    {
+      question: "Are these templates suitable for printing?",
+      answer: "Yes, all our templates are designed to be printer-friendly. Whether you want to print on standard paper for a binder or on cardstock for recipe cards, the templates are formatted for high-quality results. Just go to \"File\" > \"Print\" in Google Docs."
+    },
+    {
+      question: "Can I create a shared family cookbook with these templates?",
+      answer: "Yes, that's a perfect use for them! Because they're in Google Docs, you can use the \"Share\" button to invite family members to view or edit the document. It's a wonderful way to collaboratively build a collection of your family's most cherished recipes in one place."
+    }
+  ];
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <section className="mb-8 text-center md:text-left">
-        <h1 className="text-4xl font-bold mb-2">Free Recipe Templates for Google Docs</h1>
-        <p className="text-muted-foreground max-w-4xl mx-auto md:mx-0">
-          From family heirlooms to new culinary adventures, our free recipe templates for Google Docs help you organize your kitchen creations beautifully. Editable, printable, and easy to share—start building your personal cookbook today.
-        </p>
-      </section>
-
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-        <aside className="hidden lg:block lg:col-span-1">
-          <CategorySidebar categories={categories} />
-        </aside>
-
-        <main className="lg:col-span-4">
-          <TemplateGrid templates={categoryTemplates} />
-        </main>
-      </div>
-
-      <section className="mt-16 text-left space-y-12">
+    <CategoryPageLayout
+      categoryName={categoryName}
+      pageTitle="Free Recipe Templates for Google Docs"
+      pageDescription="From family heirlooms to new culinary adventures, our free recipe templates for Google Docs help you organize your kitchen creations beautifully. Editable, printable, and easy to share—start building your personal cookbook today."
+      templates={categoryTemplates}
+      faqItems={faqItems}
+    >
         <div>
           <h2 className="text-3xl font-bold mb-4">Preserve and Share Your Culinary Heritage</h2>
           <div className="space-y-4 text-muted-foreground">
@@ -88,39 +79,6 @@ export default function CategoryPage() {
             </p>
           </div>
         </div>
-
-        <div className="mt-16">
-            <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
-            <div className="max-w-4xl mx-auto">
-              <Accordion type="single" collapsible className="w-full">
-                  <AccordionItem value="item-1">
-                      <AccordionTrigger className="text-lg font-bold">How do I access and use these recipe templates?</AccordionTrigger>
-                      <AccordionContent className="text-muted-foreground">
-                         It’s simple! Just browse our collection, click on the recipe template you like, and it will open in Google Docs. From there, select "File" > "Make a copy" to save it to your personal Google Drive, where you can start adding your own recipes.
-                      </AccordionContent>
-                  </AccordionItem>
-                  <AccordionItem value="item-2">
-                      <AccordionTrigger className="text-lg font-bold">Can I add my own photos to the recipe templates?</AccordionTrigger>
-                      <AccordionContent className="text-muted-foreground">
-                          Absolutely! We encourage it. All our templates are fully customizable. You can easily insert your own food photos to make your recipes look delicious and personal. Just click to replace the placeholder images.
-                      </AccordionContent>
-                  </AccordionItem>
-                  <AccordionItem value="item-3">
-                      <AccordionTrigger className="text-lg font-bold">Are these templates suitable for printing?</AccordionTrigger>
-                      <AccordionContent className="text-muted-foreground">
-                          Yes, all our templates are designed to be printer-friendly. Whether you want to print on standard paper for a binder or on cardstock for recipe cards, the templates are formatted for high-quality results. Just go to "File" > "Print" in Google Docs.
-                      </AccordionContent>
-                  </AccordionItem>
-                  <AccordionItem value="item-4">
-                      <AccordionTrigger className="text-lg font-bold">Can I create a shared family cookbook with these templates?</AccordionTrigger>
-                      <AccordionContent className="text-muted-foreground">
-                         Yes, that's a perfect use for them! Because they're in Google Docs, you can use the "Share" button to invite family members to view or edit the document. It's a wonderful way to collaboratively build a collection of your family's most cherished recipes in one place.
-                      </AccordionContent>
-                  </AccordionItem>
-              </Accordion>
-            </div>
-        </div>
-      </section>
-    </div>
+    </CategoryPageLayout>
   );
 }

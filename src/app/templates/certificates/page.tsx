@@ -1,15 +1,8 @@
 
-import CategorySidebar from '@/components/category-sidebar';
-import TemplateGrid from '@/components/template-grid';
-import { categories, templates } from '@/lib/data';
 import { notFound } from 'next/navigation';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import type { Metadata } from 'next';
+import CategoryPageLayout from '@/components/category-page-layout';
+import { getTemplates } from '@/services/templateService';
 
 export const metadata: Metadata = {
     title: 'Free Certificate Templates for Google Docs - Printable & Editable',
@@ -17,34 +10,41 @@ export const metadata: Metadata = {
 };
 
 
-export default function CategoryPage() {
+export default async function CategoryPage() {
   const categoryName = 'Certificates';
-  const categoryTemplates = templates.filter(t => t.category.toLowerCase() === categoryName.toLowerCase());
+  const categoryTemplates = await getTemplates(categoryName.toLowerCase());
 
-  if (!categoryTemplates || categoryTemplates.length === 0) {
+  if (!categoryTemplates) {
     notFound();
   }
+  
+  const faqItems = [
+    {
+      question: "What kind of certificates can I create?",
+      answer: "Our templates are versatile and can be adapted for almost any purpose, including certificates of achievement, completion, appreciation, participation, excellence, and awards for school, sports, or corporate settings."
+    },
+    {
+      question: "How do I add names and dates to the template?",
+      answer: "After making a copy of the template in Google Docs, all the text fields are fully editable. You can simply click on the placeholder text (like \"[Recipient Name]\") and type in your own information. You can also change the font, size, and color of the text."
+    },
+    {
+      question: "Can I add a logo or signature to the certificate?",
+      answer: "Yes. You can easily insert your company, school, or organization's logo into the document. For signatures, you can either sign the printed certificate by hand or insert a digital image of a signature for a fully electronic award."
+    },
+    {
+      question: "What's the best paper to print certificates on?",
+      answer: "For a more official and durable feel, we recommend printing your certificates on a heavier paper, such as cardstock or parchment paper. This will give them a professional weight and finish that standard printer paper lacks."
+    }
+  ];
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <section className="mb-8 text-center md:text-left">
-        <h1 className="text-4xl font-bold mb-2">Free Certificate Templates for Google Docs</h1>
-        <p className="text-muted-foreground max-w-4xl mx-auto md:mx-0">
-            Acknowledge accomplishments with style. Our beautiful, free certificate templates for Google Docs make it easy to create professional awards for any occasion. Fully editable, printable, and ready in minutes.
-        </p>
-      </section>
-
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-        <aside className="hidden lg:block lg:col-span-1">
-          <CategorySidebar categories={categories} />
-        </aside>
-
-        <main className="lg:col-span-4">
-          <TemplateGrid templates={categoryTemplates} />
-        </main>
-      </div>
-
-       <section className="mt-16 text-left space-y-12">
+    <CategoryPageLayout
+        categoryName={categoryName}
+        pageTitle="Free Certificate Templates for Google Docs"
+        pageDescription="Acknowledge accomplishments with style. Our beautiful, free certificate templates for Google Docs make it easy to create professional awards for any occasion. Fully editable, printable, and ready in minutes."
+        templates={categoryTemplates}
+        faqItems={faqItems}
+    >
         <div>
           <h2 className="text-3xl font-bold mb-4">Celebrating Milestones with Professional Certificates</h2>
           <div className="space-y-4 text-muted-foreground">
@@ -56,39 +56,6 @@ export default function CategoryPage() {
             </p>
           </div>
         </div>
-
-        <div className="mt-16">
-            <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
-            <div className="max-w-4xl mx-auto">
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger className="text-lg font-bold">What kind of certificates can I create?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            Our templates are versatile and can be adapted for almost any purpose, including certificates of achievement, completion, appreciation, participation, excellence, and awards for school, sports, or corporate settings.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger className="text-lg font-bold">How do I add names and dates to the template?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            After making a copy of the template in Google Docs, all the text fields are fully editable. You can simply click on the placeholder text (like "[Recipient Name]") and type in your own information. You can also change the font, size, and color of the text.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger className="text-lg font-bold">Can I add a logo or signature to the certificate?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            Yes. You can easily insert your company, school, or organization's logo into the document. For signatures, you can either sign the printed certificate by hand or insert a digital image of a signature for a fully electronic award.
-                        </AccordionContent>
-                    </AccordionItem>
-                     <AccordionItem value="item-4">
-                        <AccordionTrigger className="text-lg font-bold">What's the best paper to print certificates on?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            For a more official and durable feel, we recommend printing your certificates on a heavier paper, such as cardstock or parchment paper. This will give them a professional weight and finish that standard printer paper lacks.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
-            </div>
-        </div>
-      </section>
-    </div>
+    </CategoryPageLayout>
   );
 }

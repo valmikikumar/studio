@@ -1,15 +1,8 @@
 
-import CategorySidebar from '@/components/category-sidebar';
-import TemplateGrid from '@/components/template-grid';
-import { categories, templates } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import CategoryPageLayout from '@/components/category-page-layout';
+import { getTemplates } from '@/services/templateService';
 
 export const metadata: Metadata = {
   title: 'Free Resume Templates for Google Docs - Professional & Editable',
@@ -17,35 +10,46 @@ export const metadata: Metadata = {
 };
 
 
-export default function CategoryPage() {
+export default async function CategoryPage() {
   const categoryName = 'Resumes';
-  const categoryTemplates = templates.filter(t => t.category.toLowerCase() === categoryName.toLowerCase());
+  const categoryTemplates = await getTemplates(categoryName.toLowerCase());
 
-  if (!categoryTemplates || categoryTemplates.length === 0) {
+  if (!categoryTemplates) {
     notFound();
   }
 
+  const faqItems = [
+    {
+      question: "How do I use your free resume templates?",
+      answer: "It's incredibly simple. Just browse the collection, click on the resume design you like, and when it opens in Google Docs, go to \"File\" > \"Make a copy.\" This will save the template directly to your personal Google Drive, where you can begin editing it immediately."
+    },
+    {
+      question: "Are your resume templates really free?",
+      answer: "Yes, absolutely. All of the resume templates available on our site are completely free to use. Our goal is to provide accessible, high-quality tools to help everyone in their job search, without any hidden costs."
+    },
+    {
+      question: "Are these templates ATS-friendly?",
+      answer: "Many of our templates are specifically designed to be Applicant Tracking System (ATS) friendly. We use clean layouts, standard fonts, and clear hierarchies that parsing software can easily read. Look for templates described as \"ATS-friendly\" or \"ATS-compatible\" to maximize your chances of getting past the initial screening."
+    },
+    {
+      question: "Can I customize the colors and fonts in the templates?",
+      answer: "Of course. Full customization is one of the key benefits of using Google Docs. You can change the colors, fonts, spacing, and section order to perfectly match your personal style and the requirements of the job you're applying for."
+    },
+    {
+      question: "What is the best format to save my resume in?",
+      answer: "The industry standard format for submitting a resume is PDF. Once you have finished editing your template in Google Docs, you should always download it as a PDF (\"File\" > \"Download\" > \"PDF Document\"). This preserves your formatting perfectly and ensures that anyone can open and view your resume exactly as you intended, on any device."
+    }
+  ];
+
   return (
-    <div className="container mx-auto px-4 py-8">
-      <section className="mb-8 text-center md:text-left">
-        <h1 className="text-4xl font-bold mb-2">Free Resume Google Docs Templates</h1>
-        <p className="text-muted-foreground max-w-4xl mx-auto md:mx-0">
-          Craft a standout resume in minutes with our collection of professionally designed Google Docs templates. Free, easy to edit, and built to impress recruiters. Whether you're a recent graduate or a seasoned professional, find the perfect design to land your dream job.
-        </p>
-      </section>
-
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-        <aside className="hidden lg:block lg:col-span-1">
-          <CategorySidebar categories={categories} />
-        </aside>
-
-        <main className="lg:col-span-4">
-          <TemplateGrid templates={categoryTemplates} />
-        </main>
-      </div>
-
-      <section className="mt-16 text-left space-y-12">
-        <div>
+    <CategoryPageLayout
+      categoryName={categoryName}
+      pageTitle="Free Resume Google Docs Templates"
+      pageDescription="Craft a standout resume in minutes with our collection of professionally designed Google Docs templates. Free, easy to edit, and built to impress recruiters. Whether you're a recent graduate or a seasoned professional, find the perfect design to land your dream job."
+      templates={categoryTemplates}
+      faqItems={faqItems}
+    >
+      <div>
           <h2 className="text-3xl font-bold mb-4">Unlock Your Career Potential with the Perfect Resume</h2>
           <div className="space-y-4 text-muted-foreground">
             <p>
@@ -80,45 +84,6 @@ export default function CategoryPage() {
             </p>
           </div>
         </div>
-
-        <div className="mt-16">
-            <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
-            <div className="max-w-4xl mx-auto">
-              <Accordion type="single" collapsible className="w-full">
-                <AccordionItem value="item-1">
-                  <AccordionTrigger className="text-lg font-bold">How do I use your free resume templates?</AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground">
-                    It's incredibly simple. Just browse the collection, click on the resume design you like, and when it opens in Google Docs, go to "File" > "Make a copy." This will save the template directly to your personal Google Drive, where you can begin editing it immediately.
-                  </AccordionContent>
-                </AccordionItem>
-                <AccordionItem value="item-2">
-                  <AccordionTrigger className="text-lg font-bold">Are your resume templates really free?</AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground">
-                    Yes, absolutely. All of the resume templates available on our site are completely free to use. Our goal is to provide accessible, high-quality tools to help everyone in their job search, without any hidden costs.
-                  </AccordionContent>
-                </AccordionItem>
-                <AccordionItem value="item-3">
-                  <AccordionTrigger className="text-lg font-bold">Are these templates ATS-friendly?</AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground">
-                    Many of our templates are specifically designed to be Applicant Tracking System (ATS) friendly. We use clean layouts, standard fonts, and clear hierarchies that parsing software can easily read. Look for templates described as "ATS-friendly" or "ATS-compatible" to maximize your chances of getting past the initial screening.
-                  </AccordionContent>
-                </AccordionItem>
-                <AccordionItem value="item-4">
-                  <AccordionTrigger className="text-lg font-bold">Can I customize the colors and fonts in the templates?</AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground">
-                    Of course. Full customization is one of the key benefits of using Google Docs. You can change the colors, fonts, spacing, and section order to perfectly match your personal style and the requirements of the job you're applying for.
-                  </AccordionContent>
-                </AccordionItem>
-                <AccordionItem value="item-5">
-                  <AccordionTrigger className="text-lg font-bold">What is the best format to save my resume in?</AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground">
-                     The industry standard format for submitting a resume is PDF. Once you have finished editing your template in Google Docs, you should always download it as a PDF ("File" > "Download" > "PDF Document"). This preserves your formatting perfectly and ensures that anyone can open and view your resume exactly as you intended, on any device.
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
-            </div>
-        </div>
-      </section>
-    </div>
+    </CategoryPageLayout>
   );
 }

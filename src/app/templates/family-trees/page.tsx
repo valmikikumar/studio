@@ -1,15 +1,7 @@
 
-import CategorySidebar from '@/components/category-sidebar';
-import TemplateGrid from '@/components/template-grid';
-import { categories } from '@/lib/data';
 import { notFound } from 'next/navigation';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import type { Metadata } from 'next';
+import CategoryPageLayout from '@/components/category-page-layout';
 import { getTemplates } from '@/services/templateService';
 
 export const metadata: Metadata = {
@@ -27,26 +19,29 @@ export default async function CategoryPage() {
     notFound();
   }
 
+  const faqItems = [
+    {
+      question: "How do I edit the names in the family tree?",
+      answer: "Our templates use the Google Docs drawing editor. After making a copy, double-click the family tree to open the editor. You can then click on any text box to type in the names of your family members. You can also add new boxes and lines to expand the tree."
+    },
+    {
+      question: "Can I add photos to the family tree?",
+      answer: "While the basic Google Docs drawing tool doesn't easily support adding photos directly into the shapes, you can insert images into the document itself and arrange them around the tree for a scrapbook-style effect."
+    },
+    {
+      question: "Are these templates good for a school project?",
+      answer: "Yes, they are perfect for school projects! They provide a clean, easy-to-use format that students can fill out to present their family history in a clear and visually appealing way."
+    }
+  ];
+
   return (
-    <div className="container mx-auto px-4 py-8">
-      <section className="mb-8 text-center md:text-left">
-        <h1 className="text-4xl font-bold mb-2">Free Family Tree Templates for Google Docs</h1>
-        <p className="text-muted-foreground max-w-4xl mx-auto md:mx-0">
-            Map out your heritage with our beautifully designed family tree templates. Free, easy to edit in Google Docs, and perfect for sharing with relatives or for a school project. Start building your family story today.
-        </p>
-      </section>
-
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-        <aside className="hidden lg:block lg:col-span-1">
-          <CategorySidebar categories={categories} />
-        </aside>
-
-        <main className="lg:col-span-4">
-          <TemplateGrid templates={categoryTemplates} />
-        </main>
-      </div>
-
-       <section className="mt-16 text-left space-y-12">
+    <CategoryPageLayout
+        categoryName={categoryName}
+        pageTitle="Free Family Tree Templates for Google Docs"
+        pageDescription="Map out your heritage with our beautifully designed family tree templates. Free, easy to edit in Google Docs, and perfect for sharing with relatives or for a school project. Start building your family story today."
+        templates={categoryTemplates}
+        faqItems={faqItems}
+    >
         <div>
           <h2 className="text-3xl font-bold mb-4">Discover and Document Your Ancestry</h2>
           <div className="space-y-4 text-muted-foreground">
@@ -58,33 +53,6 @@ export default async function CategoryPage() {
             </p>
           </div>
         </div>
-
-        <div className="mt-16">
-            <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
-            <div className="max-w-4xl mx-auto">
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger className="text-lg font-bold">How do I edit the names in the family tree?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            Our templates use the Google Docs drawing editor. After making a copy, double-click the family tree to open the editor. You can then click on any text box to type in the names of your family members. You can also add new boxes and lines to expand the tree.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger className="text-lg font-bold">Can I add photos to the family tree?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            While the basic Google Docs drawing tool doesn't easily support adding photos directly into the shapes, you can insert images into the document itself and arrange them around the tree for a scrapbook-style effect.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger className="text-lg font-bold">Are these templates good for a school project?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            Yes, they are perfect for school projects! They provide a clean, easy-to-use format that students can fill out to present their family history in a clear and visually appealing way.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
-            </div>
-        </div>
-      </section>
-    </div>
+    </CategoryPageLayout>
   );
 }

@@ -1,39 +1,29 @@
 
-import CategorySidebar from '@/components/category-sidebar';
-import TemplateGrid from '@/components/template-grid';
-import { categories, templates } from '@/lib/data';
 import { notFound } from 'next/navigation';
+import CategoryPageLayout from '@/components/category-page-layout';
+import { getTemplates } from '@/services/templateService';
+import type { Metadata } from 'next';
 
-export default function CategoryPage() {
+export const metadata: Metadata = {
+    title: 'Free Calendar Templates for Google Docs',
+    description: 'Organize your life and stay ahead of your schedule with our versatile collection of calendar templates for Google Docs. From yearly overviews to detailed daily planners, our free, customizable, and printable templates are designed to help you manage your time effectively.',
+};
+
+export default async function CategoryPage() {
   const categoryName = 'Calendars';
-  const category = categories.find(c => c.name.toLowerCase() === categoryName.toLowerCase());
+  const categoryTemplates = await getTemplates(categoryName.toLowerCase());
 
-  if (!category) {
+  if (!categoryTemplates) {
     notFound();
   }
 
-  const categoryTemplates = templates.filter(t => t.category.toLowerCase() === categoryName.toLowerCase());
-
   return (
-    <div className="container mx-auto px-4 py-8">
-      <section className="mb-8 text-center md:text-left">
-        <h1 className="text-4xl font-bold mb-2">Free Calendar Templates for Google Docs</h1>
-        <p className="text-muted-foreground max-w-4xl mx-auto md:mx-0">
-            Organize your life and stay ahead of your schedule with our versatile collection of calendar templates for Google Docs. From yearly overviews to detailed daily planners, our free, customizable, and printable templates are designed to help you manage your time effectively.
-        </p>
-      </section>
-
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-        <aside className="hidden lg:block lg:col-span-1">
-          <CategorySidebar categories={categories} />
-        </aside>
-
-        <main className="lg:col-span-4">
-          <TemplateGrid templates={categoryTemplates} />
-        </main>
-      </div>
-
-      <section className="mt-16 text-left space-y-12">
+    <CategoryPageLayout
+        categoryName={categoryName}
+        pageTitle="Free Calendar Templates for Google Docs"
+        pageDescription="Organize your life and stay ahead of your schedule with our versatile collection of calendar templates for Google Docs. From yearly overviews to detailed daily planners, our free, customizable, and printable templates are designed to help you manage your time effectively."
+        templates={categoryTemplates}
+    >
         <div>
           <h2 className="text-3xl font-bold mb-4">Master Your Time with Our Calendar Templates</h2>
           <div className="space-y-4 text-muted-foreground">
@@ -101,7 +91,6 @@ export default function CategoryPage() {
                 </div>
             </div>
         </div>
-      </section>
-    </div>
+    </CategoryPageLayout>
   );
 }

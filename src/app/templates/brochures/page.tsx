@@ -1,10 +1,8 @@
 
-import CategorySidebar from '@/components/category-sidebar';
-import TemplateGrid from '@/components/template-grid';
-import { categories } from '@/lib/data';
 import { notFound } from 'next/navigation';
-import { getTemplates } from '@/services/templateService';
 import type { Metadata } from 'next';
+import CategoryPageLayout from '@/components/category-page-layout';
+import { getTemplates } from '@/services/templateService';
 
 export const metadata: Metadata = {
     title: 'Free Brochure Templates for Google Docs',
@@ -19,27 +17,34 @@ export default async function CategoryPage() {
   if (!categoryTemplates) {
     notFound();
   }
+  
+  const faqItems = [
+      {
+          question: "How do I start editing a brochure template?",
+          answer: "It's easy! Just browse our collection, click on the brochure design you like, and then select \"File\" > \"Make a copy\" in Google Docs. This saves the template to your personal Google Drive, and you can begin editing immediately."
+      },
+      {
+          question: "Can I add my company's logo and branding?",
+          answer: "Of course. All our templates are fully customizable. You can easily insert your logo, change the color scheme to match your brand palette, and select fonts that align with your company's style guide."
+      },
+      {
+          question: "Are the templates print-ready?",
+          answer: "Yes, they are. Our templates are designed with standard brochure dimensions and print layouts in mind. Once you've finished customizing, you can save the file as a PDF for high-quality printing. We recommend checking with your print shop for any specific requirements they may have."
+      },
+      {
+          question: "Can I use these templates for digital distribution?",
+          answer: "Absolutely. You can share your finished brochure as a Google Doc link, export it as a PDF to email to clients, or embed it on your website. They are perfect for both print and digital marketing campaigns."
+      }
+  ];
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <section className="mb-8 text-center md:text-left">
-        <h1 className="text-4xl font-bold mb-2">Free Brochure Templates for Google Docs</h1>
-        <p className="text-muted-foreground max-w-4xl mx-auto md:mx-0">
-            Elevate your marketing and communication efforts with our stunning collection of brochure templates for Google Docs. Perfect for businesses, events, and educational purposes, our free, fully-editable templates are designed to make a lasting impression.
-        </p>
-      </section>
-
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-        <aside className="hidden lg:block lg:col-span-1">
-          <CategorySidebar categories={categories} />
-        </aside>
-
-        <main className="lg:col-span-4">
-          <TemplateGrid templates={categoryTemplates} />
-        </main>
-      </div>
-
-      <section className="mt-16 text-left space-y-12">
+    <CategoryPageLayout
+      categoryName={categoryName}
+      pageTitle="Free Brochure Templates for Google Docs"
+      pageDescription="Elevate your marketing and communication efforts with our stunning collection of brochure templates for Google Docs. Perfect for businesses, events, and educational purposes, our free, fully-editable templates are designed to make a lasting impression."
+      templates={categoryTemplates}
+      faqItems={faqItems}
+    >
         <div>
           <h2 className="text-3xl font-bold mb-4">Crafting Compelling Brochures with Ease</h2>
           <div className="space-y-4 text-muted-foreground">
@@ -75,39 +80,6 @@ export default async function CategoryPage() {
             </p>
           </div>
         </div>
-
-        <div className="mt-16">
-            <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
-            <div className="max-w-4xl mx-auto">
-                <div className="space-y-4">
-                    <div>
-                        <h4 className="font-bold text-lg mb-2">How do I start editing a brochure template?</h4>
-                        <p className="text-muted-foreground">
-                           It's easy! Just browse our collection, click on the brochure design you like, and then select "File" > "Make a copy" in Google Docs. This saves the template to your personal Google Drive, and you can begin editing immediately.
-                        </p>
-                    </div>
-                    <div>
-                        <h4 className="font-bold text-lg mb-2">Can I add my company's logo and branding?</h4>
-                        <p className="text-muted-foreground">
-                            Of course. All our templates are fully customizable. You can easily insert your logo, change the color scheme to match your brand palette, and select fonts that align with your company's style guide.
-                        </p>
-                    </div>
-                    <div>
-                        <h4 className="font-bold text-lg mb-2">Are the templates print-ready?</h4>
-                        <p className="text-muted-foreground">
-                            Yes, they are. Our templates are designed with standard brochure dimensions and print layouts in mind. Once you've finished customizing, you can save the file as a PDF for high-quality printing. We recommend checking with your print shop for any specific requirements they may have.
-                        </p>
-                    </div>
-                    <div>
-                        <h4 className="font-bold text-lg mb-2">Can I use these templates for digital distribution?</h4>
-                        <p className="text-muted-foreground">
-                            Absolutely. You can share your finished brochure as a Google Doc link, export it as a PDF to email to clients, or embed it on your website. They are perfect for both print and digital marketing campaigns.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-      </section>
-    </div>
+    </CategoryPageLayout>
   );
 }

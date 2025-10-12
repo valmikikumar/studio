@@ -1,15 +1,8 @@
 
-import CategorySidebar from '@/components/category-sidebar';
-import TemplateGrid from '@/components/template-grid';
-import { categories, templates } from '@/lib/data';
 import { notFound } from 'next/navigation';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import type { Metadata } from 'next';
+import CategoryPageLayout from '@/components/category-page-layout';
+import { getTemplates } from '@/services/templateService';
 
 export const metadata: Metadata = {
     title: 'Free Wedding Checklist Templates for Google Sheets & Docs',
@@ -17,34 +10,37 @@ export const metadata: Metadata = {
 };
 
 
-export default function CategoryPage() {
+export default async function CategoryPage() {
   const categoryName = 'Wedding Checklists';
-  const categoryTemplates = templates.filter(t => t.category.toLowerCase() === categoryName.toLowerCase());
+  const categoryTemplates = await getTemplates(categoryName.toLowerCase().replace(/ /g, '-'));
 
-  if (!categoryTemplates || categoryTemplates.length === 0) {
+  if (!categoryTemplates) {
     notFound();
   }
 
+  const faqItems = [
+    {
+      question: "Which is better for a wedding checklist: Google Sheets or Google Docs?",
+      answer: "We highly recommend Google Sheets. Its spreadsheet format is perfect for a task list. You can sort by due date, track your budget, and use the interactive checkboxes. A Google Doc is a good option for a simpler, printable list."
+    },
+    {
+      question: "Can I customize the checklist?",
+      answer: "Yes, completely. Our checklist is a comprehensive guide, but every wedding is unique. You can add, delete, or modify any task to fit your specific plans and timeline."
+    },
+    {
+      question: "Can I share this with my partner or wedding planner?",
+      answer: "Absolutely. That's a key benefit of using Google's platform. You can share the checklist with your fiancé, family members, or wedding planner so everyone can stay updated on the progress and collaborate on the planning process in real-time."
+    }
+  ];
+
   return (
-    <div className="container mx-auto px-4 py-8">
-      <section className="mb-8 text-center md:text-left">
-        <h1 className="text-4xl font-bold mb-2">Free Wedding Checklist Templates</h1>
-        <p className="text-muted-foreground max-w-4xl mx-auto md:mx-0">
-            Plan your perfect day without the stress. Our ultimate wedding planning checklist, available for Google Sheets and Docs, helps you track every task from "I do" to the honeymoon.
-        </p>
-      </section>
-
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-        <aside className="hidden lg:block lg:col-span-1">
-          <CategorySidebar categories={categories} />
-        </aside>
-
-        <main className="lg:col-span-4">
-          <TemplateGrid templates={categoryTemplates} />
-        </main>
-      </div>
-
-       <section className="mt-16 text-left space-y-12">
+    <CategoryPageLayout
+        categoryName={categoryName}
+        pageTitle="Free Wedding Checklist Templates"
+        pageDescription="Plan your perfect day without the stress. Our ultimate wedding planning checklist, available for Google Sheets and Docs, helps you track every task from \"I do\" to the honeymoon."
+        templates={categoryTemplates}
+        faqItems={faqItems}
+    >
         <div>
           <h2 className="text-3xl font-bold mb-4">Your Roadmap to "I Do"</h2>
           <div className="space-y-4 text-muted-foreground">
@@ -56,33 +52,6 @@ export default function CategoryPage() {
             </p>
           </div>
         </div>
-
-        <div className="mt-16">
-            <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
-            <div className="max-w-4xl mx-auto">
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger className="text-lg font-bold">Which is better for a wedding checklist: Google Sheets or Google Docs?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            We highly recommend Google Sheets. Its spreadsheet format is perfect for a task list. You can sort by due date, track your budget, and use the interactive checkboxes. A Google Doc is a good option for a simpler, printable list.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger className="text-lg font-bold">Can I customize the checklist?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            Yes, completely. Our checklist is a comprehensive guide, but every wedding is unique. You can add, delete, or modify any task to fit your specific plans and timeline.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger className="text-lg font-bold">Can I share this with my partner or wedding planner?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            Absolutely. That's a key benefit of using Google's platform. You can share the checklist with your fiancé, family members, or wedding planner so everyone can stay updated on the progress and collaborate on the planning process in real-time.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
-            </div>
-        </div>
-      </section>
-    </div>
+    </CategoryPageLayout>
   );
 }

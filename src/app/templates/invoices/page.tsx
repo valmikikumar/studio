@@ -1,15 +1,8 @@
 
-import CategorySidebar from '@/components/category-sidebar';
-import TemplateGrid from '@/components/template-grid';
-import { categories, templates } from '@/lib/data';
 import { notFound } from 'next/navigation';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import type { Metadata } from 'next';
+import CategoryPageLayout from '@/components/category-page-layout';
+import { getTemplates } from '@/services/templateService';
 
 export const metadata: Metadata = {
     title: 'Free Invoice Templates for Google Docs & Sheets - Professional & Editable',
@@ -17,34 +10,37 @@ export const metadata: Metadata = {
 };
 
 
-export default function CategoryPage() {
+export default async function CategoryPage() {
   const categoryName = 'Invoices';
-  const categoryTemplates = templates.filter(t => t.category.toLowerCase() === categoryName.toLowerCase());
+  const categoryTemplates = await getTemplates(categoryName.toLowerCase());
 
-  if (!categoryTemplates || categoryTemplates.length === 0) {
+  if (!categoryTemplates) {
     notFound();
   }
 
+  const faqItems = [
+    {
+      question: "Should I use Google Docs or Google Sheets for my invoice?",
+      answer: "We highly recommend Google Sheets for invoices. Our Sheets templates include automatic calculations for totals, taxes, and discounts, which saves you time and prevents mathematical errors. Google Docs is a good option if you prefer a more traditional document layout and don't need automatic calculations."
+    },
+    {
+      question: "Can I add my business logo to the invoice?",
+      answer: "Yes, absolutely. All of our templates are fully customizable. There is a designated spot for your logo, and you can easily change the colors and fonts to match your company's branding perfectly."
+    },
+    {
+      question: "How do I send the invoice to my client?",
+      answer: "Once you have filled out your invoice, the best practice is to download it as a PDF. In Google Docs or Sheets, go to \"File\" > \"Download\" > \"PDF Document\". This creates a professional, non-editable version that you can easily attach to an email and send to your client."
+    }
+  ];
+
   return (
-    <div className="container mx-auto px-4 py-8">
-      <section className="mb-8 text-center md:text-left">
-        <h1 className="text-4xl font-bold mb-2">Free Invoice Templates for Google Docs & Sheets</h1>
-        <p className="text-muted-foreground max-w-4xl mx-auto md:mx-0">
-            Streamline your billing process with our professional and easy-to-use invoice templates. Designed for freelancers and small businesses, our free Google Docs and Sheets templates help you create polished invoices in minutes.
-        </p>
-      </section>
-
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-        <aside className="hidden lg:block lg:col-span-1">
-          <CategorySidebar categories={categories} />
-        </aside>
-
-        <main className="lg:col-span-4">
-          <TemplateGrid templates={categoryTemplates} />
-        </main>
-      </div>
-
-       <section className="mt-16 text-left space-y-12">
+    <CategoryPageLayout
+        categoryName={categoryName}
+        pageTitle="Free Invoice Templates for Google Docs & Sheets"
+        pageDescription="Streamline your billing process with our professional and easy-to-use invoice templates. Designed for freelancers and small businesses, our free Google Docs and Sheets templates help you create polished invoices in minutes."
+        templates={categoryTemplates}
+        faqItems={faqItems}
+    >
         <div>
           <h2 className="text-3xl font-bold mb-4">Professional Invoicing, Simplified</h2>
           <div className="space-y-4 text-muted-foreground">
@@ -56,33 +52,6 @@ export default function CategoryPage() {
             </p>
           </div>
         </div>
-
-        <div className="mt-16">
-            <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
-            <div className="max-w-4xl mx-auto">
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger className="text-lg font-bold">Should I use Google Docs or Google Sheets for my invoice?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            We highly recommend Google Sheets for invoices. Our Sheets templates include automatic calculations for totals, taxes, and discounts, which saves you time and prevents mathematical errors. Google Docs is a good option if you prefer a more traditional document layout and don't need automatic calculations.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger className="text-lg font-bold">Can I add my business logo to the invoice?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            Yes, absolutely. All of our templates are fully customizable. There is a designated spot for your logo, and you can easily change the colors and fonts to match your company's branding perfectly.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger className="text-lg font-bold">How do I send the invoice to my client?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            Once you have filled out your invoice, the best practice is to download it as a PDF. In Google Docs or Sheets, go to "File" > "Download" > "PDF Document". This creates a professional, non-editable version that you can easily attach to an email and send to your client.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
-            </div>
-        </div>
-      </section>
-    </div>
+    </CategoryPageLayout>
   );
 }

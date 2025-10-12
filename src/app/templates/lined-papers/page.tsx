@@ -1,15 +1,8 @@
 
-import CategorySidebar from '@/components/category-sidebar';
-import TemplateGrid from '@/components/template-grid';
-import { categories, templates } from '@/lib/data';
 import { notFound } from 'next/navigation';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import type { Metadata } from 'next';
+import CategoryPageLayout from '@/components/category-page-layout';
+import { getTemplates } from '@/services/templateService';
 
 export const metadata: Metadata = {
     title: 'Free Lined Paper Templates for Google Docs - Printable',
@@ -17,34 +10,37 @@ export const metadata: Metadata = {
 };
 
 
-export default function CategoryPage() {
+export default async function CategoryPage() {
   const categoryName = 'Lined Papers';
-  const categoryTemplates = templates.filter(t => t.category.toLowerCase() === categoryName.toLowerCase());
+  const categoryTemplates = await getTemplates(categoryName.toLowerCase().replace(/ /g, '-'));
 
-  if (!categoryTemplates || categoryTemplates.length === 0) {
+  if (!categoryTemplates) {
     notFound();
   }
 
+  const faqItems = [
+    {
+      question: "How do I print the lined paper?",
+      answer: "After opening the template in Google Docs, simply go to \"File\" > \"Print\". The document is formatted for standard paper sizes (like US Letter or A4), so it should print perfectly."
+    },
+    {
+      question: "Can I change the color of the lines?",
+      answer: "Yes. The lines in our templates are typically created using a table or drawing object. You can select the lines and use the Google Docs toolbar to change the border color to blue, black, or any other color you prefer."
+    },
+    {
+      question: "Can I type on this paper?",
+      answer: "These templates are designed to be printed for handwriting. While you can type in Google Docs, the text will not automatically align with the lines. The primary purpose is to provide a printable, physical writing guide."
+    }
+  ];
+
   return (
-    <div className="container mx-auto px-4 py-8">
-      <section className="mb-8 text-center md:text-left">
-        <h1 className="text-4xl font-bold mb-2">Free Lined Paper Templates for Google Docs</h1>
-        <p className="text-muted-foreground max-w-4xl mx-auto md:mx-0">
-            Need some lined paper? Our free, printable templates for Google Docs give you a perfect digital notebook page in seconds. Ideal for students, writers, and anyone who needs a simple, clean writing guide.
-        </p>
-      </section>
-
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-        <aside className="hidden lg:block lg:col-span-1">
-          <CategorySidebar categories={categories} />
-        </aside>
-
-        <main className="lg:col-span-4">
-          <TemplateGrid templates={categoryTemplates} />
-        </main>
-      </div>
-
-       <section className="mt-16 text-left space-y-12">
+    <CategoryPageLayout
+        categoryName={categoryName}
+        pageTitle="Free Lined Paper Templates for Google Docs"
+        pageDescription="Need some lined paper? Our free, printable templates for Google Docs give you a perfect digital notebook page in seconds. Ideal for students, writers, and anyone who needs a simple, clean writing guide."
+        templates={categoryTemplates}
+        faqItems={faqItems}
+    >
         <div>
           <h2 className="text-3xl font-bold mb-4">The Simple Power of a Lined Page</h2>
           <div className="space-y-4 text-muted-foreground">
@@ -56,33 +52,6 @@ export default function CategoryPage() {
             </p>
           </div>
         </div>
-
-        <div className="mt-16">
-            <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
-            <div className="max-w-4xl mx-auto">
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger className="text-lg font-bold">How do I print the lined paper?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            After opening the template in Google Docs, simply go to "File" > "Print". The document is formatted for standard paper sizes (like US Letter or A4), so it should print perfectly.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger className="text-lg font-bold">Can I change the color of the lines?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            Yes. The lines in our templates are typically created using a table or drawing object. You can select the lines and use the Google Docs toolbar to change the border color to blue, black, or any other color you prefer.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger className="text-lg font-bold">Can I type on this paper?</AccordionTrigger>
-                        <AccordionContent className-="text-muted-foreground">
-                            These templates are designed to be printed for handwriting. While you can type in Google Docs, the text will not automatically align with the lines. The primary purpose is to provide a printable, physical writing guide.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
-            </div>
-        </div>
-      </section>
-    </div>
+    </CategoryPageLayout>
   );
 }

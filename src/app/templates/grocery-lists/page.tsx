@@ -1,15 +1,8 @@
 
-import CategorySidebar from '@/components/category-sidebar';
-import TemplateGrid from '@/components/template-grid';
-import { categories, templates } from '@/lib/data';
 import { notFound } from 'next/navigation';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import type { Metadata } from 'next';
+import CategoryPageLayout from '@/components/category-page-layout';
+import { getTemplates } from '@/services/templateService';
 
 export const metadata: Metadata = {
     title: 'Free Grocery List Templates for Google Docs & Sheets - Printable',
@@ -17,34 +10,37 @@ export const metadata: Metadata = {
 };
 
 
-export default function CategoryPage() {
+export default async function CategoryPage() {
   const categoryName = 'Grocery Lists';
-  const categoryTemplates = templates.filter(t => t.category.toLowerCase() === categoryName.toLowerCase());
+  const categoryTemplates = await getTemplates(categoryName.toLowerCase().replace(/ /g, '-'));
 
-  if (!categoryTemplates || categoryTemplates.length === 0) {
+  if (!categoryTemplates) {
     notFound();
   }
 
+  const faqItems = [
+    {
+      question: "Why use a categorized grocery list?",
+      answer: "A categorized list is a game-changer! By grouping items by department (e.g., all produce together, all dairy together), you can move through the store logically without backtracking. This saves a significant amount of time and makes the shopping experience less chaotic."
+    },
+    {
+      question: "Can I share this list with my family or roommates?",
+      answer: "Yes! This is a great feature. You can share the Google Doc or Sheet with your partner, family, or roommates. Everyone can add items to the list from their own device, creating a single, collaborative shopping list."
+    },
+    {
+      question: "Are the templates printable?",
+      answer: "Absolutely. All our list templates are designed to be printer-friendly. If you prefer a physical list you can hold and cross off with a pen, just print it before you head to the store."
+    }
+  ];
+
   return (
-    <div className="container mx-auto px-4 py-8">
-      <section className="mb-8 text-center md:text-left">
-        <h1 className="text-4xl font-bold mb-2">Free Grocery List Templates for Google Docs & Sheets</h1>
-        <p className="text-muted-foreground max-w-4xl mx-auto md:mx-0">
-            Shop smarter, not harder. Our free, organized grocery list templates help you remember everything you need and save time at the store. Printable and easy to customize in Google Docs or Sheets.
-        </p>
-      </section>
-
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-        <aside className="hidden lg:block lg:col-span-1">
-          <CategorySidebar categories={categories} />
-        </aside>
-
-        <main className="lg:col-span-4">
-          <TemplateGrid templates={categoryTemplates} />
-        </main>
-      </div>
-
-       <section className="mt-16 text-left space-y-12">
+    <CategoryPageLayout
+        categoryName={categoryName}
+        pageTitle="Free Grocery List Templates for Google Docs & Sheets"
+        pageDescription="Shop smarter, not harder. Our free, organized grocery list templates help you remember everything you need and save time at the store. Printable and easy to customize in Google Docs or Sheets."
+        templates={categoryTemplates}
+        faqItems={faqItems}
+    >
         <div>
           <h2 className="text-3xl font-bold mb-4">The Ultimate Tool for Efficient Shopping</h2>
           <div className="space-y-4 text-muted-foreground">
@@ -56,33 +52,6 @@ export default function CategoryPage() {
             </p>
           </div>
         </div>
-
-        <div className="mt-16">
-            <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
-            <div className="max-w-4xl mx-auto">
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger className="text-lg font-bold">Why use a categorized grocery list?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            A categorized list is a game-changer! By grouping items by department (e.g., all produce together, all dairy together), you can move through the store logically without backtracking. This saves a significant amount of time and makes the shopping experience less chaotic.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger className="text-lg font-bold">Can I share this list with my family or roommates?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            Yes! This is a great feature. You can share the Google Doc or Sheet with your partner, family, or roommates. Everyone can add items to the list from their own device, creating a single, collaborative shopping list.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger className="text-lg font-bold">Are the templates printable?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            Absolutely. All our list templates are designed to be printer-friendly. If you prefer a physical list you can hold and cross off with a pen, just print it before you head to the store.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
-            </div>
-        </div>
-      </section>
-    </div>
+    </CategoryPageLayout>
   );
 }

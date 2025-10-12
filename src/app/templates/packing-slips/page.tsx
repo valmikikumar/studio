@@ -1,15 +1,8 @@
 
-import CategorySidebar from '@/components/category-sidebar';
-import TemplateGrid from '@/components/template-grid';
-import { categories, templates } from '@/lib/data';
 import { notFound } from 'next/navigation';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import type { Metadata } from 'next';
+import CategoryPageLayout from '@/components/category-page-layout';
+import { getTemplates } from '@/services/templateService';
 
 export const metadata: Metadata = {
     title: 'Free Packing Slip Templates for Google Sheets & Docs',
@@ -17,34 +10,37 @@ export const metadata: Metadata = {
 };
 
 
-export default function CategoryPage() {
+export default async function CategoryPage() {
   const categoryName = 'Packing Slips';
-  const categoryTemplates = templates.filter(t => t.category.toLowerCase() === categoryName.toLowerCase());
+  const categoryTemplates = await getTemplates(categoryName.toLowerCase().replace(/ /g, '-'));
 
-  if (!categoryTemplates || categoryTemplates.length === 0) {
+  if (!categoryTemplates) {
     notFound();
   }
 
+  const faqItems = [
+    {
+      question: "What is the difference between a packing slip and an invoice?",
+      answer: "A packing slip details the physical items contained within the shipment and is included with the package. An invoice is a financial document that requests payment for the goods and is typically sent separately (often via email). A packing slip usually does not include prices."
+    },
+    {
+      question: "Should I use Google Docs or Google Sheets?",
+      answer: "Both work well, but Google Sheets is often preferred for its grid layout, which makes it easy to list items, quantities, and SKU numbers in a clean, organized table. Google Docs can be used for a more free-form or stylized slip."
+    },
+    {
+      question: "Can I add my company logo?",
+      answer: "Yes. Our templates are fully customizable. You can easily add your business logo, contact information, and even a personalized thank-you message to enhance your branding."
+    }
+  ];
+
   return (
-    <div className="container mx-auto px-4 py-8">
-      <section className="mb-8 text-center md:text-left">
-        <h1 className="text-4xl font-bold mb-2">Free Packing Slip Templates for Google Sheets & Docs</h1>
-        <p className="text-muted-foreground max-w-4xl mx-auto md:mx-0">
-            Streamline your shipping process and reduce errors. Our free packing slip templates make it easy to create clear, professional documentation for every order. Ideal for online stores and businesses.
-        </p>
-      </section>
-
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-        <aside className="hidden lg:block lg:col-span-1">
-          <CategorySidebar categories={categories} />
-        </aside>
-
-        <main className="lg:col-span-4">
-          <TemplateGrid templates={categoryTemplates} />
-        </main>
-      </div>
-
-       <section className="mt-16 text-left space-y-12">
+    <CategoryPageLayout
+        categoryName={categoryName}
+        pageTitle="Free Packing Slip Templates for Google Sheets & Docs"
+        pageDescription="Streamline your shipping process and reduce errors. Our free packing slip templates make it easy to create clear, professional documentation for every order. Ideal for online stores and businesses."
+        templates={categoryTemplates}
+        faqItems={faqItems}
+    >
         <div>
           <h2 className="text-3xl font-bold mb-4">Accuracy and Professionalism in Every Shipment</h2>
           <div className="space-y-4 text-muted-foreground">
@@ -56,33 +52,6 @@ export default function CategoryPage() {
             </p>
           </div>
         </div>
-
-        <div className="mt-16">
-            <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
-            <div className="max-w-4xl mx-auto">
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger className="text-lg font-bold">What is the difference between a packing slip and an invoice?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            A packing slip details the physical items contained within the shipment and is included with the package. An invoice is a financial document that requests payment for the goods and is typically sent separately (often via email). A packing slip usually does not include prices.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger className="text-lg font-bold">Should I use Google Docs or Google Sheets?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            Both work well, but Google Sheets is often preferred for its grid layout, which makes it easy to list items, quantities, and SKU numbers in a clean, organized table. Google Docs can be used for a more free-form or stylized slip.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger className="text-lg font-bold">Can I add my company logo?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            Yes. Our templates are fully customizable. You can easily add your business logo, contact information, and even a personalized thank-you message to enhance your branding.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
-            </div>
-        </div>
-      </section>
-    </div>
+    </CategoryPageLayout>
   );
 }

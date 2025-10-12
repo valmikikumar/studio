@@ -1,15 +1,8 @@
 
-import CategorySidebar from '@/components/category-sidebar';
-import TemplateGrid from '@/components/template-grid';
-import { categories, templates } from '@/lib/data';
 import { notFound } from 'next/navigation';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import type { Metadata } from 'next';
+import CategoryPageLayout from '@/components/category-page-layout';
+import { getTemplates } from '@/services/templateService';
 
 export const metadata: Metadata = {
     title: 'Free Wedding Day Timeline Templates for Google Docs',
@@ -17,34 +10,37 @@ export const metadata: Metadata = {
 };
 
 
-export default function CategoryPage() {
+export default async function CategoryPage() {
   const categoryName = 'Wedding Timelines';
-  const categoryTemplates = templates.filter(t => t.category.toLowerCase() === categoryName.toLowerCase());
+  const categoryTemplates = await getTemplates(categoryName.toLowerCase().replace(/ /g, '-'));
 
-  if (!categoryTemplates || categoryTemplates.length === 0) {
+  if (!categoryTemplates) {
     notFound();
   }
 
+  const faqItems = [
+    {
+      question: "Who should I share my wedding timeline with?",
+      answer: "You should share the timeline with your partner, your parents, your entire wedding party, and all of your vendors (photographer, videographer, caterer, venue coordinator, DJ/band, hair and makeup artists, and transportation). This ensures everyone is working from the same schedule."
+    },
+    {
+      question: "When should I create the timeline?",
+      answer: "You can start a draft of your timeline early in the planning process, but you'll finalize it about a month before the wedding, once you have confirmed all your vendor arrival and departure times. You should send the final version to everyone about one to two weeks before the wedding."
+    },
+    {
+      question: "Should I create different versions of the timeline?",
+      answer: "It can be very helpful to create a few versions. For example, a detailed one for your vendors, and a more simplified, high-level version for your wedding party and parents that just highlights the key moments they need to be ready for."
+    }
+  ];
+
   return (
-    <div className="container mx-auto px-4 py-8">
-      <section className="mb-8 text-center md:text-left">
-        <h1 className="text-4xl font-bold mb-2">Free Wedding Day Timeline Templates</h1>
-        <p className="text-muted-foreground max-w-4xl mx-auto md:mx-0">
-            Ensure your wedding day is flawless and stress-free. Our free timeline templates for Google Docs help you schedule every detail, keeping your vendors and wedding party perfectly in sync.
-        </p>
-      </section>
-
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-        <aside className="hidden lg:block lg:col-span-1">
-          <CategorySidebar categories={categories} />
-        </aside>
-
-        <main className="lg:col-span-4">
-          <TemplateGrid templates={categoryTemplates} />
-        </main>
-      </div>
-
-       <section className="mt-16 text-left space-y-12">
+    <CategoryPageLayout
+        categoryName={categoryName}
+        pageTitle="Free Wedding Day Timeline Templates"
+        pageDescription="Ensure your wedding day is flawless and stress-free. Our free timeline templates for Google Docs help you schedule every detail, keeping your vendors and wedding party perfectly in sync."
+        templates={categoryTemplates}
+        faqItems={faqItems}
+    >
         <div>
           <h2 className="text-3xl font-bold mb-4">The Blueprint for a Perfect Wedding Day</h2>
           <div className="space-y-4 text-muted-foreground">
@@ -56,33 +52,6 @@ export default function CategoryPage() {
             </p>
           </div>
         </div>
-
-        <div className="mt-16">
-            <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
-            <div className="max-w-4xl mx-auto">
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger className="text-lg font-bold">Who should I share my wedding timeline with?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            You should share the timeline with your partner, your parents, your entire wedding party, and all of your vendors (photographer, videographer, caterer, venue coordinator, DJ/band, hair and makeup artists, and transportation). This ensures everyone is working from the same schedule.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger className="text-lg font-bold">When should I create the timeline?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            You can start a draft of your timeline early in the planning process, but you'll finalize it about a month before the wedding, once you have confirmed all your vendor arrival and departure times. You should send the final version to everyone about one to two weeks before the wedding.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger className="text-lg font-bold">Should I create different versions of the timeline?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            It can be very helpful to create a few versions. For example, a detailed one for your vendors, and a more simplified, high-level version for your wedding party and parents that just highlights the key moments they need to be ready for.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
-            </div>
-        </div>
-      </section>
-    </div>
+    </CategoryPageLayout>
   );
 }

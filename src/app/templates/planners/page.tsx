@@ -1,15 +1,8 @@
 
-import CategorySidebar from '@/components/category-sidebar';
-import TemplateGrid from '@/components/template-grid';
-import { categories, templates } from '@/lib/data';
 import { notFound } from 'next/navigation';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import type { Metadata } from 'next';
+import CategoryPageLayout from '@/components/category-page-layout';
+import { getTemplates } from '@/services/templateService';
 
 export const metadata: Metadata = {
     title: 'Free Planner Templates for Google Docs - Daily, Weekly, Monthly',
@@ -17,34 +10,37 @@ export const metadata: Metadata = {
 };
 
 
-export default function CategoryPage() {
+export default async function CategoryPage() {
   const categoryName = 'Planners';
-  const categoryTemplates = templates.filter(t => t.category.toLowerCase() === categoryName.toLowerCase());
+  const categoryTemplates = await getTemplates(categoryName.toLowerCase());
 
-  if (!categoryTemplates || categoryTemplates.length === 0) {
+  if (!categoryTemplates) {
     notFound();
   }
 
+  const faqItems = [
+    {
+      question: "Can I use these planners digitally on my tablet or computer?",
+      answer: "Yes, they work wonderfully for digital planning. You can type directly into the Google Docs template, check off to-do list items, and keep your planner saved in your Google Drive to access from any device."
+    },
+    {
+      question: "Are the planner templates dated?",
+      answer: "Most of our templates are undated, which means you can use them year after year. You can easily fill in the dates yourself, giving you maximum flexibility."
+    },
+    {
+      question: "Can I print the planners to use in a physical binder?",
+      answer: "Absolutely. All of our planner templates are designed in standard paper sizes (like US Letter) and are perfect for printing. You can print out a week or a month at a time to use in your favorite binder or clipboard."
+    }
+  ];
+
   return (
-    <div className="container mx-auto px-4 py-8">
-      <section className="mb-8 text-center md:text-left">
-        <h1 className="text-4xl font-bold mb-2">Free Planner Templates for Google Docs</h1>
-        <p className="text-muted-foreground max-w-4xl mx-auto md:mx-0">
-            Take control of your schedule and boost your productivity. Our free, beautifully designed planner templates help you organize your daily, weekly, and monthly goals. Printable and easy to use in Google Docs.
-        </p>
-      </section>
-
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-        <aside className="hidden lg:block lg:col-span-1">
-          <CategorySidebar categories={categories} />
-        </aside>
-
-        <main className="lg:col-span-4">
-          <TemplateGrid templates={categoryTemplates} />
-        </main>
-      </div>
-
-       <section className="mt-16 text-left space-y-12">
+    <CategoryPageLayout
+        categoryName={categoryName}
+        pageTitle="Free Planner Templates for Google Docs"
+        pageDescription="Take control of your schedule and boost your productivity. Our free, beautifully designed planner templates help you organize your daily, weekly, and monthly goals. Printable and easy to use in Google Docs."
+        templates={categoryTemplates}
+        faqItems={faqItems}
+    >
         <div>
           <h2 className="text-3xl font-bold mb-4">Plan Your Way to Productivity and Peace of Mind</h2>
           <div className="space-y-4 text-muted-foreground">
@@ -56,33 +52,6 @@ export default function CategoryPage() {
             </p>
           </div>
         </div>
-
-        <div className="mt-16">
-            <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
-            <div className="max-w-4xl mx-auto">
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger className="text-lg font-bold">Can I use these planners digitally on my tablet or computer?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            Yes, they work wonderfully for digital planning. You can type directly into the Google Docs template, check off to-do list items, and keep your planner saved in your Google Drive to access from any device.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger className="text-lg font-bold">Are the planner templates dated?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            Most of our templates are undated, which means you can use them year after year. You can easily fill in the dates yourself, giving you maximum flexibility.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger className="text-lg font-bold">Can I print the planners to use in a physical binder?</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                            Absolutely. All of our planner templates are designed in standard paper sizes (like US Letter) and are perfect for printing. You can print out a week or a month at a time to use in your favorite binder or clipboard.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
-            </div>
-        </div>
-      </section>
-    </div>
+    </CategoryPageLayout>
   );
 }
