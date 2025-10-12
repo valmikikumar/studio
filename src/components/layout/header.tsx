@@ -5,7 +5,7 @@ import * as React from 'react';
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, Search, Crown } from "lucide-react";
 import CategorySidebar from "../category-sidebar";
 import { categories } from "@/lib/data";
@@ -65,11 +65,11 @@ function MegaMenu() {
           </NavigationMenuItem>
         ))}
          <NavigationMenuItem>
-            <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-              <Link href="/templates/personal">
-                Personal
-              </Link>
-            </NavigationMenuLink>
+            <Link href="/templates/personal" legacyBehavior={false} passHref>
+              <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+                <a>Personal</a>
+              </NavigationMenuLink>
+            </Link>
         </NavigationMenuItem>
       </NavigationMenuList>
     </NavigationMenu>
@@ -135,6 +135,9 @@ export default function Header() {
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="pr-0 pt-10">
+                <SheetHeader>
+                    <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
+                </SheetHeader>
                 <Link
                   href="/"
                   className="mr-6 flex items-center space-x-2 mb-6 px-4"
