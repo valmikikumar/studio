@@ -3,6 +3,10 @@ import { Crown } from "lucide-react";
 import { Button } from "../ui/button";
 
 export default function TopBar() {
+    // Return null to hide the top bar for now
+    return null;
+
+    /*
     return (
         <div className="bg-blue-700 text-white">
             <div className="container mx-auto flex h-12 items-center justify-center px-4">
@@ -17,4 +21,5 @@ export default function TopBar() {
             </div>
         </div>
     );
+    */
 }
