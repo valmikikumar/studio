@@ -80,10 +80,8 @@ export default function MegaMenu() {
         ))}
          <NavigationMenuItem>
             <Link href="/templates/personal" legacyBehavior passHref>
-              <NavigationMenuLink asChild>
-                <a className={navigationMenuTriggerStyle()}>
-                  Personal
-                </a>
+              <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                Personal
               </NavigationMenuLink>
             </Link>
         </NavigationMenuItem>
