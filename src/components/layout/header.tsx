@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, Search } from "lucide-react";
+import { Menu, MoreVertical, Search } from "lucide-react";
 import CategorySidebar from "../category-sidebar";
 import { categories } from "@/lib/data";
 import GooDocsLogo from "./GooDocsLogo";
@@ -23,6 +23,7 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
+
 
 export default function Header() {
   const router = useRouter();

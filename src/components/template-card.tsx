@@ -9,7 +9,7 @@ interface TemplateCardProps {
 
 export default function TemplateCard({ template }: TemplateCardProps) {
   const hint = template.tags.slice(0, 2).join(' ');
-  const categorySlug = template.category.toLowerCase().replace(/ /g, '-');
+  const categorySlug = template.category.toLowerCase().replace(/ & /g, ' and ').replace(/ /g, '-').replace(/[’']/g, '');
 
   return (
     <Link href={`/templates/${categorySlug}/${template.slug}`} className="group block">
@@ -30,5 +30,3 @@ export default function TemplateCard({ template }: TemplateCardProps) {
     </Link>
   );
 }
-
-    

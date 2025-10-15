@@ -13,12 +13,15 @@ interface CategorySidebarProps {
   isSubcategory?: boolean;
 }
 
+const getCategoryUrl = (name: string) => {
+    return `/templates/${name.toLowerCase().replace(/ & /g, ' and ').replace(/ /g, '-').replace(/[’']/g, '')}`;
+}
+
 function CategoryListItem({ category }: { category: Category }) {
-  const linkPath = category.name.toLowerCase().replace(/ /g, '-').replace(/’/g, '');
   return (
     <li>
       <Link
-        href={`/templates/${linkPath}`}
+        href={getCategoryUrl(category.name)}
         className="flex justify-between items-center py-1 text-sm text-muted-foreground hover:text-primary group"
       >
         <span className="group-hover:underline">{category.name}</span>
@@ -44,7 +47,7 @@ export default function CategorySidebar({ categories, isSubcategory = false }: C
           <AccordionItem value={category.id} key={category.id}>
             <AccordionTrigger className="py-2 text-sm font-medium hover:no-underline">
                 <div className="flex justify-between items-center w-full">
-                    <Link href={`/templates/${category.name.toLowerCase().replace(/ /g, '-')}`} className="hover:underline">
+                    <Link href={getCategoryUrl(category.name)} className="hover:underline">
                       <span>{category.name}</span>
                     </Link>
                     <Badge variant="secondary" className="bg-gray-100 text-gray-600 mr-2">

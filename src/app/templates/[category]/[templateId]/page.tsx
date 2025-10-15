@@ -1,6 +1,5 @@
 
 
-
 import { templates as staticTemplates } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
@@ -66,12 +65,14 @@ export default async function TemplatePage({ params }: { params: { category: str
     day: 'numeric',
   });
 
+  const categorySlug = template.category.toLowerCase().replace(/ & /g, ' and ').replace(/ /g, '-').replace(/[’']/g, '');
+
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="mb-6 text-sm text-muted-foreground">
         <Link href="/" className="hover:text-primary">Home</Link>
         {' / '}
-        <Link href={`/templates/${template.category.toLowerCase().replace(/ /g, '-')}`} className="hover:text-primary">{template.category}</Link>
+        <Link href={`/templates/${categorySlug}`} className="hover:text-primary">{template.category}</Link>
         {' / '}
         <span>{template.title}</span>
       </div>
@@ -142,7 +143,7 @@ export default async function TemplatePage({ params }: { params: { category: str
             <div className="prose prose-sm max-w-none text-muted-foreground space-y-4">
                 <p>{template.description}</p>
                 <p>
-                    With a clean yet stylish design, this simple resume can be used for any profession and at any stage of a career. Its clearly-marked text sections and clean layout make it easy for recruiters to scan and read, while its visual design will help you stand out. There is a wide range of projects, professional background, academic qualifications, and personal interests, varying from education and academies to hobbies. This will enable others to describe you as perfectly as possible. It will portray you as a person with one or particular position.
+                    With a clean yet stylish design, this simple resume can be used for any profession and at any stage of a career. Its clearly-marked text sections and clean layout make it easy for recruiters to scan and read, while its visual design will help you stand out. There is a wide range of projects, professional background, academic qualifications, and personal interests, varying from education and academies to hobbies. This will enable others to describe you as perfectly as possible. It will portray you as a person with one or particular position. It will portray you as a person with one or particular position.
                 </p>
                 <p>
                     You will be able to integrate this resume into your life. Take the first confident steps towards career achievements and it comes that will change your life. In addition, it can be easily changed and modified. After all, it is thanks to a convenient computer system - Google Docs that you can integrate all changes quickly and efficiently. Moreover, concentrate your confidence and professionalism with free-to-use templates at your fingertips.
