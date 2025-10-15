@@ -23,19 +23,20 @@ const getCategoryUrl = (name: string) => {
 const ListItem = React.forwardRef<React.ElementRef<"a">, React.ComponentPropsWithoutRef<"a">>(({ className, title, href, ...props }, ref) => {
   return (
     <li>
-      <NavigationMenuLink asChild>
-        <Link
-          href={href || '#'}
-          ref={ref}
-          className={cn(
-            'block select-none space-y-1 rounded-md p-2 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground text-sm text-muted-foreground',
-            className
-          )}
-          {...props}
-        >
-          <div className="text-sm font-normal leading-none">{title}</div>
-        </Link>
-      </NavigationMenuLink>
+      <Link href={href || '#'} passHref legacyBehavior>
+        <NavigationMenuLink asChild>
+          <a
+            ref={ref}
+            className={cn(
+              'block select-none space-y-1 rounded-md p-2 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground text-sm text-muted-foreground',
+              className
+            )}
+            {...props}
+          >
+            <div className="text-sm font-normal leading-none">{title}</div>
+          </a>
+        </NavigationMenuLink>
+      </Link>
     </li>
   );
 });
@@ -83,7 +84,7 @@ export default function MegaMenu() {
           </NavigationMenuItem>
         ))}
          <NavigationMenuItem>
-            <Link href="/templates/personal" passHref legacyBehavior>
+            <Link href="/templates/personal" legacyBehavior passHref>
               <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
                 <a>Personal</a>
               </NavigationMenuLink>
