@@ -48,8 +48,10 @@ export default function CategorySidebar({ categories, isSubcategory = false }: C
           <AccordionItem value={category.id} key={category.id}>
             <AccordionTrigger className="py-2 text-sm font-medium hover:no-underline">
                 <div className="flex justify-between items-center w-full">
-                    <Link href={getCategoryUrl(category.name)} className="hover:underline">
+                    <Link href={getCategoryUrl(category.name)} passHref legacyBehavior>
+                      <a className="hover:underline">
                         <span>{category.name}</span>
+                      </a>
                     </Link>
                     <Badge variant="secondary" className="bg-gray-100 text-gray-600 mr-2">
                         {category.count}
