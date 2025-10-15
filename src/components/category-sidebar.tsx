@@ -1,3 +1,4 @@
+
 import type { Category } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";

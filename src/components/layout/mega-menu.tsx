@@ -16,14 +16,16 @@ import { categories } from "@/lib/data";
 import type { Category } from "@/lib/types";
 import { cn } from '@/lib/utils';
 
+const getCategoryUrl = (name: string) => {
+    return `/templates/${name.toLowerCase().replace(/ & /g, ' and ').replace(/ /g, '-').replace(/[’']/g, '')}`;
+}
+
 const ListItem = React.forwardRef<React.ElementRef<"a">, React.ComponentPropsWithoutRef<"a">>(({ className, title, href, ...props }, ref) => {
-  const categorySlug = (title || '').toLowerCase().replace(/ & /g, ' and ').replace(/ /g, '-').replace(/[’']/g, '');
-  const finalHref = href || `/templates/${categorySlug}`;
   return (
     <li>
       <NavigationMenuLink asChild>
         <Link
-          href={finalHref}
+          href={href || '#'}
           ref={ref}
           className={cn(
             'block select-none space-y-1 rounded-md p-2 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground text-sm text-muted-foreground',
@@ -52,10 +54,6 @@ export default function MegaMenu() {
     ...categories.filter(c => !['personal', 'wedding'].includes(c.id)),
   ];
 
-  const getCategoryUrl = (name: string) => {
-    return `/templates/${name.toLowerCase().replace(/ & /g, ' and ').replace(/ /g, '-').replace(/[’']/g, '')}`;
-  }
-
   return (
     <NavigationMenu>
       <NavigationMenuList>
@@ -68,9 +66,9 @@ export default function MegaMenu() {
                   <div key={childCategory.id} className="flex flex-col">
                      <h3 className="mb-2 font-semibold text-foreground">
                         <Link href={getCategoryUrl(childCategory.name)} passHref legacyBehavior>
-                          <NavigationMenuLink>
-                              {childCategory.name}
-                          </NavigationMenuLink>
+                           <NavigationMenuLink asChild>
+                             <a>{childCategory.name}</a>
+                           </NavigationMenuLink>
                         </Link>
                       </h3>
                     <ul className="space-y-1">
@@ -86,8 +84,8 @@ export default function MegaMenu() {
         ))}
          <NavigationMenuItem>
             <Link href="/templates/personal" legacyBehavior passHref>
-              <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                Personal
+              <NavigationMenuLink className={navigationMenuTriggerStyle()} asChild>
+                <a>Personal</a>
               </NavigationMenuLink>
             </Link>
         </NavigationMenuItem>

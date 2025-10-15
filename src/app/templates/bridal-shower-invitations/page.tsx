@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default async function CategoryPage() {
   const categoryName = 'Bridal Shower Invitations';
-  const categoryTemplates = await getTemplates(categoryName.toLowerCase().replace(/ /g, '-'));
+  const categoryTemplates = await getTemplates('bridal-shower-invitations');
 
   if (!categoryTemplates) {
     notFound();
