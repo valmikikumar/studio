@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -45,7 +46,6 @@ export default function TemplateGrid({ templates }: TemplateGridProps) {
               href="#"
               onClick={(e) => { e.preventDefault(); handlePageChange(i); }}
               isActive={currentPage === i}
-              className="w-8 h-8 text-sm"
             >
               {i}
             </PaginationLink>
@@ -59,7 +59,6 @@ export default function TemplateGrid({ templates }: TemplateGridProps) {
             href="#"
             onClick={(e) => { e.preventDefault(); handlePageChange(1); }}
             isActive={currentPage === 1}
-            className="w-8 h-8 text-sm"
           >
             1
           </PaginationLink>
@@ -88,7 +87,6 @@ export default function TemplateGrid({ templates }: TemplateGridProps) {
               href="#"
               onClick={(e) => { e.preventDefault(); handlePageChange(i); }}
               isActive={currentPage === i}
-               className="w-8 h-8 text-sm"
             >
               {i}
             </PaginationLink>
@@ -106,7 +104,6 @@ export default function TemplateGrid({ templates }: TemplateGridProps) {
             href="#"
             onClick={(e) => { e.preventDefault(); handlePageChange(totalPages); }}
             isActive={currentPage === totalPages}
-            className="w-8 h-8 text-sm"
           >
             {totalPages}
           </PaginationLink>
@@ -125,7 +122,7 @@ export default function TemplateGrid({ templates }: TemplateGridProps) {
         </div>
 
         {totalPages > 1 && (
-            <div className="mt-12 flex justify-end items-center">
+            <div className="mt-12 flex justify-center">
             <Pagination>
                 <PaginationContent>
                 <PaginationItem>
@@ -135,7 +132,7 @@ export default function TemplateGrid({ templates }: TemplateGridProps) {
                         e.preventDefault();
                         handlePageChange(currentPage - 1);
                     }}
-                    className={currentPage === 1 ? "pointer-events-none opacity-50" : "hidden"}
+                    className={currentPage === 1 ? "pointer-events-none opacity-50" : ""}
                     />
                 </PaginationItem>
                 
@@ -148,18 +145,11 @@ export default function TemplateGrid({ templates }: TemplateGridProps) {
                         e.preventDefault();
                         handlePageChange(currentPage + 1);
                     }}
-                    className={currentPage === totalPages ? "pointer-events-none opacity-50 hidden" : "hidden"}
+                    className={currentPage === totalPages ? "pointer-events-none opacity-50" : ""}
                     />
                 </PaginationItem>
                 </PaginationContent>
             </Pagination>
-             <Button 
-                onClick={() => handlePageChange(currentPage + 1)} 
-                disabled={currentPage === totalPages}
-                className="ml-4"
-              >
-                Next Page
-            </Button>
             </div>
         )}
     </div>
