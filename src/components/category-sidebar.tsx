@@ -24,14 +24,11 @@ function CategoryListItem({ category }: { category: Category }) {
     <li>
       <Link
         href={getCategoryUrl(category.name)}
-        passHref
-        legacyBehavior>
-        <a className="flex justify-between items-center py-1 text-sm text-muted-foreground hover:text-primary group">
+        className="flex justify-between items-center py-1 text-sm text-muted-foreground hover:text-primary group">
             <span className="group-hover:underline">{category.name}</span>
             <Badge variant="secondary" className="bg-gray-100 text-gray-600 group-hover:bg-primary group-hover:text-primary-foreground">
             {category.count}
             </Badge>
-        </a>
       </Link>
     </li>
   );
@@ -51,10 +48,8 @@ export default function CategorySidebar({ categories, isSubcategory = false }: C
           <AccordionItem value={category.id} key={category.id}>
             <AccordionTrigger className="py-2 text-sm font-medium hover:no-underline">
                 <div className="flex justify-between items-center w-full">
-                    <Link href={getCategoryUrl(category.name)} passHref legacyBehavior>
-                      <a className="hover:underline">
+                    <Link href={getCategoryUrl(category.name)} className="hover:underline">
                         <span>{category.name}</span>
-                      </a>
                     </Link>
                     <Badge variant="secondary" className="bg-gray-100 text-gray-600 mr-2">
                         {category.count}
