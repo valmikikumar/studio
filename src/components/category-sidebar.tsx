@@ -25,8 +25,7 @@ function CategoryListItem({ category }: { category: Category }) {
       <Link
         href={getCategoryUrl(category.name)}
         passHref
-        legacyBehavior
-      >
+        legacyBehavior>
         <a className="flex justify-between items-center py-1 text-sm text-muted-foreground hover:text-primary group">
             <span className="group-hover:underline">{category.name}</span>
             <Badge variant="secondary" className="bg-gray-100 text-gray-600 group-hover:bg-primary group-hover:text-primary-foreground">
